@@ -9,6 +9,7 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 ## What's inside
 
 - **Hero with torch light** — pointer-following spotlight, aura, lens halo and a brighter grid patch under the cursor. Responsive across desktop and mobile, with the Recovery OS feed positioned high on mobile.
+- **Audnix-style cursor + ripple** — custom arrow cursor, cyan click ripple, subtle hover scale on buttons and native I-beam over form fields.
 - **Recovery OS live feed** — anonymized operator replies, real avatars, statuses, recovered values and a sparkline that draws itself.
 - **Audience coverage** — B2B SaaS, agencies, local/multi-location operators, founder-led teams and enterprise revenue orgs, each with pain, what we run, and the intelligence we read.
 - **December window** — a live countdown and Q4-specific pain around budget freezes, champion handoffs and procurement queues.

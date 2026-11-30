@@ -11,7 +11,7 @@ const TONES = {
 
 export default function HeroConsole() {
   return (
-    <div className="relative mx-auto w-full max-w-[430px] px-2 sm:px-0">
+    <div className="relative mx-auto w-full min-w-0 max-w-[430px] px-2 sm:px-0">
       {/* ambient glow */}
       <div
         className="pointer-events-none absolute -inset-10 rounded-[3rem] opacity-60 blur-3xl"

@@ -42,7 +42,7 @@ export default function HeroTorch({ hostRef }) {
         coreRef.current.style.transform = `translate3d(${x - 160}px, ${y - 160}px, 0)`
       }
       if (haloRef.current) {
-        haloRef.current.style.transform = `translate3d(${x - 220}px, ${y - 220}px, 0)`
+        haloRef.current.style.transform = `translate3d(${x - 200}px, ${y - 200}px, 0)`
       }
       if (gridRef.current) {
         gridRef.current.style.setProperty('--tx', `${x}px`)
@@ -98,7 +98,7 @@ export default function HeroTorch({ hostRef }) {
       />
       <div
         ref={haloRef}
-        className="torch-halo h-[440px] w-[440px]"
+        className="torch-halo h-[400px] w-[400px]"
         style={{
           background:
             'radial-gradient(circle at center, transparent 42%, var(--torch-ring) 54%, transparent 64%)',

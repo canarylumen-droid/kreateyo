@@ -159,7 +159,7 @@ export default function Hero() {
           </div>
 
           {/* ── console ── */}
-          <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center lg:pl-4">
+          <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center lg:pl-4">
             <HeroConsole />
           </div>
 

@@ -37,10 +37,10 @@
   --accent-bright: #a596ff;
   --accent-2: #22d3ee;
   --glow: rgba(124, 108, 255, 0.32);
-  --torch-aura: rgba(124, 108, 255, 0.32);
-  --torch-core: rgba(34, 211, 238, 0.36);
-  --torch-ring: rgba(165, 150, 255, 0.2);
-  --torch-line: rgba(181, 168, 255, 0.32);
+  --torch-aura: rgba(124, 108, 255, 0.24);
+  --torch-core: rgba(34, 211, 238, 0.34);
+  --torch-ring: rgba(165, 150, 255, 0.12);
+  --torch-line: rgba(181, 168, 255, 0.3);
   --card-shadow: 0 24px 60px -44px rgba(0, 0, 0, 0.9);
 }
 
@@ -229,11 +229,6 @@
   transition: opacity 0.5s ease;
 }
 
-/* Animated gradient border on big brand surfaces */
-.border-glow-on {
-  position: relative;
-}
-
 /* ── Audnix-style arrow cursor + click ripple ─────────────────── */
 
 #audnix-cursor {
@@ -283,6 +278,15 @@
   .audnix-ripple {
     display: none !important;
   }
+}
+
+.static-preview .torch-core,
+.static-preview .torch-halo,
+.static-preview .torch-grid {
+  opacity: 0 !important;
+}
+.static-preview .torch-aura {
+  opacity: 0.75 !important;
 }
 
 /* ── Marquee ───────────────────────────────────────────────────── */
@@ -627,12 +631,6 @@ select.field option {
 .static-preview .spin-slower,
 .static-preview .scanline::after,
 .static-preview .beam::after,
-.static-preview .caret::after,
-.static-preview .cursor-dot,
-.static-preview .cursor-ring {
+.static-preview .caret::after {
   animation: none !important;
-}
-.static-preview .cursor-dot,
-.static-preview .cursor-ring {
-  display: none !important;
 }
