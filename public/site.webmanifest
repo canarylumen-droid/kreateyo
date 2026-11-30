@@ -1,0 +1,22 @@
+{
+  "name": "Kreateyo — Revenue Recovery",
+  "short_name": "Kreateyo",
+  "description": "Revenue recovery for SaaS, agencies, local operators and founder-led teams. We don't generate leads — we resurrect the pipeline you already paid for.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#060608",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

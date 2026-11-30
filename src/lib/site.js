@@ -1,0 +1,5 @@
+export const CALENDLY_URL = 'https://calendly.com/kreateyo'
+export const CONTACT_EMAIL = 'team@kreateyo.com'
+export const WEB3FORMS_KEY = '2738e7c3-8bc9-46d4-acac-071c74d03fa6'
+export const BASE_PRICE = '$600'
+export const SITE_URL = 'https://kreateyo.com'

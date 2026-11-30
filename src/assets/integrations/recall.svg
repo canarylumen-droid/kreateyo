@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Recall.ai">
+  <title>Recall.ai</title>
+  <!-- Recall.ai's mark is the solid #2B62FF disc that roots its "●recall.ai"
+       wordmark; recall.ai's own favicon is the same disc. Simple Icons does
+       not carry Recall, so the branded vector is bundled here. -->
+  <circle cx="12" cy="12" r="11" fill="#2B62FF"/>
+</svg>

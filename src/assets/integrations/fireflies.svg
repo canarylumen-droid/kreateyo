@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="86.5 85.5 382 382" role="img" aria-label="Fireflies.ai">
+  <title>Fireflies.ai</title>
+  <!-- Vectorised from Fireflies.ai's own 512px brand icon: four gradient
+       tiles forming the F, with the top-right and bottom-left corners
+       rounded on a 101.3px arc. Simple Icons does not carry Fireflies. -->
+  <defs>
+    <linearGradient id="ff-A" gradientUnits="userSpaceOnUse" x1="96.5" y1="95.5" x2="96.5" y2="213.5">
+      <stop offset="0" stop-color="#a248ad"/>
+      <stop offset="1" stop-color="#ad388d"/>
+    </linearGradient>
+    <linearGradient id="ff-B" gradientUnits="userSpaceOnUse" x1="237.5" y1="95.5" x2="237.5" y2="213.5">
+      <stop offset="0" stop-color="#b2409e"/>
+      <stop offset="1" stop-color="#cd3589"/>
+    </linearGradient>
+    <linearGradient id="ff-C" gradientUnits="userSpaceOnUse" x1="96.5" y1="238.5" x2="215.5" y2="238.5">
+      <stop offset="0" stop-color="#b4409e"/>
+      <stop offset="1" stop-color="#cc3487"/>
+    </linearGradient>
+    <linearGradient id="ff-D" gradientUnits="userSpaceOnUse" x1="297" y1="179" x2="178.5" y2="297.5">
+      <stop offset="0" stop-color="#f14596"/>
+      <stop offset="1" stop-color="#d2367c"/>
+    </linearGradient>
+  </defs>
+  <path d="M96.5 95.5 H215.5 V213.5 H96.5 Z" fill="url(#ff-A)"/>
+  <path d="M237.5 95.5 H357.2 A101.3 101.3 0 0 1 458.5 196.8 V213.5 H237.5 Z" fill="url(#ff-B)"/>
+  <path d="M96.5 238.5 V356.2 A101.3 101.3 0 0 0 197.8 457.5 H215.5 V238.5 Z" fill="url(#ff-C)"/>
+  <path d="M237.5 238.5 H356.5 V356.5 H237.5 Z" fill="url(#ff-D)"/>
+</svg>

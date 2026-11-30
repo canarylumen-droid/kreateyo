@@ -1,0 +1,638 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark &));
+
+:root {
+  --paper: #f2eee4;
+  --surface: #fcfaf4;
+  --surface-2: #ebe5d8;
+  --ink: #0b0a0e;
+  --muted: #524d45;
+  --line: rgba(11, 10, 14, 0.13);
+  --line-strong: rgba(11, 10, 14, 0.26);
+  --stroke: rgba(11, 10, 14, 0.3);
+  --accent: #5044e5;
+  --accent-bright: #6a58ff;
+  --accent-2: #0b7285;
+  --glow: rgba(80, 68, 229, 0.24);
+  --torch-aura: rgba(80, 68, 229, 0.2);
+  --torch-core: rgba(11, 114, 133, 0.16);
+  --torch-ring: rgba(80, 68, 229, 0.16);
+  --torch-line: rgba(80, 68, 229, 0.24);
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 22px 48px -34px rgba(28, 20, 45, 0.38),
+    0 2px 8px rgba(28, 20, 45, 0.04);
+}
+
+.dark {
+  --paper: #060608;
+  --surface: #0d0d11;
+  --surface-2: #14141a;
+  --ink: #f2ede6;
+  --muted: #a29c93;
+  --line: rgba(242, 237, 230, 0.1);
+  --line-strong: rgba(242, 237, 230, 0.22);
+  --stroke: rgba(242, 237, 230, 0.26);
+  --accent: #8778ff;
+  --accent-bright: #a596ff;
+  --accent-2: #22d3ee;
+  --glow: rgba(124, 108, 255, 0.32);
+  --torch-aura: rgba(124, 108, 255, 0.32);
+  --torch-core: rgba(34, 211, 238, 0.36);
+  --torch-ring: rgba(165, 150, 255, 0.2);
+  --torch-line: rgba(181, 168, 255, 0.32);
+  --card-shadow: 0 24px 60px -44px rgba(0, 0, 0, 0.9);
+}
+
+@theme {
+  --color-primary: #5044e5;
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent-2);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line2: var(--line-strong);
+  --font-display: "Sora", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(1100px 520px at 50% -12%, rgba(80, 68, 229, 0.07), transparent 64%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-image: radial-gradient(1100px 520px at 50% -12%, rgba(124, 108, 255, 0.12), transparent 64%);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    *:not(input):not(textarea):not(select) {
+      cursor: none;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+    border: 3px solid var(--paper);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/* ── Shared primitives ─────────────────────────────────────────── */
+
+.sys-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--accent);
+  flex-wrap: wrap;
+}
+.sys-tag::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--stroke);
+  color: transparent;
+}
+
+.bg-brand {
+  background-image: linear-gradient(105deg, #3a2dc4 0%, #5044e5 52%, #6755f5 100%);
+}
+.dark .bg-brand {
+  background-image: linear-gradient(105deg, #4b3dd4 0%, #6554ee 58%, #7867ff 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-bright) 40%, var(--accent-2) 80%, var(--accent) 120%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.grid-fade {
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 38%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 38%, #000 30%, transparent 78%);
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  pointer-events: none;
+}
+
+/* ── Hero torch ────────────────────────────────────────────────── */
+
+.torch-aura,
+.torch-core,
+.torch-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.6s ease;
+}
+.torch-aura {
+  filter: blur(70px);
+  mix-blend-mode: normal;
+}
+.dark .torch-aura,
+.dark .torch-core,
+.dark .torch-halo {
+  mix-blend-mode: screen;
+}
+.torch-core {
+  filter: blur(28px);
+  transition: opacity 0.35s ease;
+}
+.torch-halo {
+  filter: blur(10px);
+  transition: opacity 0.35s ease;
+}
+.torch-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--torch-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--torch-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transition: opacity 0.5s ease;
+}
+
+/* Animated gradient border on big brand surfaces */
+.border-glow-on {
+  position: relative;
+}
+
+/* ── Audnix-style arrow cursor + click ripple ─────────────────── */
+
+#audnix-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.15s ease;
+  transform: translate3d(-100px, -100px, 0);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+#audnix-cursor .cursor-glyph {
+  display: block;
+  transform-origin: 6px 3px;
+  transition: transform 0.18s ease;
+}
+#audnix-cursor[data-active="true"] .cursor-glyph {
+  transform: scale(1.16) rotate(-3deg);
+}
+.audnix-ripple {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: rgba(34, 211, 238, 0.55);
+  transform: translate(-50%, -50%) scale(0);
+  animation: audnix-ripple 0.45s ease-out forwards;
+}
+@keyframes audnix-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  #audnix-cursor,
+  .audnix-ripple {
+    display: none !important;
+  }
+}
+
+/* ── Marquee ───────────────────────────────────────────────────── */
+
+.marquee-host {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--speed, 40s) linear infinite;
+  will-change: transform;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-host:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Animated gradient border ──────────────────────────────────── */
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-glow {
+  position: relative;
+}
+.border-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0deg,
+    var(--accent) 70deg,
+    var(--accent-2) 140deg,
+    transparent 210deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: border-spin 4s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.border-glow:hover::before,
+.border-glow:focus-within::before {
+  opacity: 1;
+}
+.border-glow-on::before {
+  opacity: 0.5;
+  animation-duration: 7s;
+}
+.border-glow-on:hover::before {
+  opacity: 1;
+}
+@keyframes border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* ── Nav links ─────────────────────────────────────────────────── */
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s ease;
+  padding: 0.35rem 0;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover {
+  color: var(--ink);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── Typewriter caret ──────────────────────────────────────────── */
+
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Periodic effects ──────────────────────────────────────────── */
+
+.float-slow {
+  animation: floaty 7s ease-in-out infinite;
+}
+.float-slower {
+  animation: floaty 11s ease-in-out infinite;
+}
+.pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+.spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
+.spin-slower {
+  animation: spin-slow 46s linear infinite reverse;
+}
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -34px, 0) scale(1.08);
+  }
+}
+@keyframes drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-48px, 28px, 0) scale(0.96);
+  }
+}
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 220% center;
+  }
+}
+@keyframes grid-pan {
+  to {
+    background-position: 64px 64px;
+  }
+}
+
+/* Scanline sweeping a panel */
+.scanline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 42%;
+  top: -45%;
+  background: linear-gradient(to bottom, transparent, var(--glow), transparent);
+  animation: scan 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0% {
+    top: -45%;
+  }
+  60%,
+  100% {
+    top: 110%;
+  }
+}
+
+/* Animated connector beams */
+.beam {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 18%, var(--line-strong) 82%, transparent);
+  overflow: visible;
+}
+.beam::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-2);
+  animation: beam-run 2.6s linear infinite;
+}
+.beam-slow::after {
+  animation-duration: 4.2s;
+  animation-delay: 0.7s;
+}
+@keyframes beam-run {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Dashed path draw-on-scroll for SVG diagrams */
+.dash-anim {
+  stroke-dasharray: 5 7;
+  animation: dash-flow 18s linear infinite;
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+/* Reveal underline for inline links */
+.link-slide {
+  position: relative;
+}
+.link-slide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-slide:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 0.75rem;
+  padding: 0.95rem 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.field::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+select.field option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Ticker item */
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Static preview mode — used for screenshots and no-motion previews. */
+.static-preview {
+  scroll-behavior: auto !important;
+}
+.static-preview [style*="opacity: 0"] {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+.static-preview .float-slow,
+.static-preview .float-slower,
+.static-preview .marquee-track,
+.static-preview .spin-slow,
+.static-preview .spin-slower,
+.static-preview .scanline::after,
+.static-preview .beam::after,
+.static-preview .caret::after,
+.static-preview .cursor-dot,
+.static-preview .cursor-ring {
+  animation: none !important;
+}
+.static-preview .cursor-dot,
+.static-preview .cursor-ring {
+  display: none !important;
+}
