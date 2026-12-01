@@ -219,21 +219,7 @@
       }
     </script>
 
-    <script>
-      // Apply the saved theme before first paint to prevent a flash.
-      (function () {
-        try {
-          var params = new URLSearchParams(window.location.search);
-          var forced = params.get('theme');
-          var saved = localStorage.getItem('theme');
-          var t = forced || saved;
-          var dark = t ? t === 'dark' : true;
-          if (forced === 'light') dark = false;
-          if (dark) document.documentElement.classList.add('dark');
-          if (params.get('static') === '1') document.documentElement.classList.add('static-preview');
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="root"></div>

@@ -34,7 +34,7 @@ I'd like a free revenue recovery audit.
 Name: [your name]
 Work email: ${savedEmail}
 Company: [company]
-Annual revenue: [range]
+Revenue / pipeline: [what you can share]
 CRM / stack: [e.g. HubSpot, Salesforce, Pipedrive]
 Approx. dormant leads / trials / accounts: [number]
 Where the pipeline is hiding: [trials / proposals / no-reply threads / churn]
@@ -106,7 +106,7 @@ ${isWaitlist ? 'I’d like to join the recovery waitlist. Details from my signup
 Name: ${name}
 Work email: ${email}
 Company: ${company}
-Annual revenue: ${revenue}
+Revenue / pipeline: ${revenue}
 Source: ${source}${page ? `\nPage: ${page}` : ''}
 
 Where the pipeline is hiding:

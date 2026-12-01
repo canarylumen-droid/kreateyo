@@ -1,34 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --paper: #f2eee4;
-  --surface: #fcfaf4;
-  --surface2: #ebe5d8;
+  --paper: #f1ebdf;
+  --surface: #f8f2e6;
+  --surface2: #e8dfcf;
   --ink: #0b0a0e;
-  --muted: #524d45;
+  --muted: #4f4a42;
   --line: rgba(11, 10, 14, 0.14);
   --line2: rgba(11, 10, 14, 0.26);
   --accent: #5044e5;
   --accent2: #0b7285;
-  --glow: rgba(80, 68, 229, 0.14);
+  --glow: rgba(80, 68, 229, 0.24);
   --brand: linear-gradient(105deg, #3a2dc4, #5044e5 55%, #6755f5);
   --shadow: 0 24px 60px -38px rgba(28, 20, 45, 0.38);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #060608;
-    --surface: #0d0d11;
-    --surface2: #14141a;
-    --ink: #f2ede6;
-    --muted: #a29c93;
-    --line: rgba(242, 237, 230, 0.1);
-    --line2: rgba(242, 237, 230, 0.22);
-    --accent: #8778ff;
-    --accent2: #22d3ee;
-    --glow: rgba(124, 108, 255, 0.22);
-    --shadow: 0 24px 60px -44px rgba(0, 0, 0, 0.9);
-  }
+html.dark {
+  --paper: #060608;
+  --surface: #0d0d11;
+  --surface2: #14141a;
+  --ink: #f2ede6;
+  --muted: #a29c93;
+  --line: rgba(242, 237, 230, 0.1);
+  --line2: rgba(242, 237, 230, 0.22);
+  --accent: #8778ff;
+  --accent2: #22d3ee;
+  --glow: rgba(124, 108, 255, 0.32);
+  --shadow: 0 24px 60px -44px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
 }
 
 * {
@@ -39,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 body {
@@ -119,6 +118,36 @@ a {
 
 .top nav a:hover {
   color: var(--accent);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-toggle [hidden] {
+  display: none;
 }
 
 .btn {
@@ -612,12 +641,19 @@ footer {
     height: 62px;
     padding: 0 18px;
   }
+  .top nav {
+    gap: 10px;
+  }
   .top nav a:not(.btn) {
     display: none;
   }
   .top nav .btn {
     padding: 10px 16px;
     font-size: 11px;
+  }
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
   }
   .wrap {
     padding: 0 18px;

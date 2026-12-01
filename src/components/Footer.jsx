@@ -6,7 +6,8 @@ import { IconArrow, IconCheck, IconMail } from './ui/Icons'
 import { CALENDLY_URL, CONTACT_EMAIL } from '../lib/site'
 import { buildDirectMailto } from '../lib/emailDrafts'
 import { submitLead } from '../lib/forms'
-import { getConsent, getDeviceMeta, saveWaitlistEntry } from '../lib/waitlist'
+import { validateEmail } from '../lib/emailValidation'
+import { saveWaitlistEntry } from '../lib/waitlist'
 
 const COLUMNS = [
   {
@@ -92,6 +93,7 @@ export default function Footer() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [submitting, setSubmitting] = useState(false)
   const [joined, setJoined] = useState(null)
+  const [emailError, setEmailError] = useState('')
   const directEmail = buildDirectMailto()
   const columns = COLUMNS.map((column) => ({
     ...column,
@@ -106,28 +108,29 @@ export default function Footer() {
     if (!email) return
 
     setSubmitting(true)
-    const meta = getDeviceMeta()
-    const consent = getConsent()?.value || 'not-set'
-    const { saved } = saveWaitlistEntry(email, { ...meta, consent })
+    setEmailError('')
+    const check = await validateEmail(email)
+    if (!check.ok) {
+      const message =
+        check.reason === 'domain'
+          ? 'That email domain cannot receive mail. Check the spelling.'
+          : 'Enter a valid email address.'
+      setEmailError(message)
+      toast.error(message)
+      setSubmitting(false)
+      return
+    }
+
+    const { saved } = saveWaitlistEntry(check.email)
 
     const result = await submitLead({
       subject: 'Kreateyo waitlist — new entry',
       template: 'waitlist',
       fields: {
         name: 'Waitlist entry',
-        email,
+        email: check.email,
         source: 'Waitlist',
-        device: meta.device,
-        browser: meta.browser,
-        os: meta.os,
-        screen: meta.screen,
-        viewport: meta.viewport,
-        timezone: meta.timezone,
-        language: meta.language,
-        referrer: meta.referrer,
-        page: meta.page,
-        consent,
-        joined_at: meta.joinedAt,
+        message: 'Please add me to the recovery waitlist.',
       },
     })
 
@@ -137,7 +140,7 @@ export default function Footer() {
       toast('Saved your spot. Opening an email draft so we can confirm it.', { icon: '✉️' })
       window.location.href = result.mailto
     }
-    setJoined({ email, delivered: result.ok, mailto: result.mailto || null })
+    setJoined({ email: check.email, delivered: result.ok, mailto: result.mailto || null })
     setForm(EMPTY_FORM)
     setSubmitting(false)
   }
@@ -153,11 +156,10 @@ export default function Footer() {
           <Reveal y={14}>
             <p className="font-mono text-[9px] tracking-[0.2em] text-accent uppercase">Recovery waitlist</p>
             <p className="mt-2 max-w-md font-display text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">
-              We open three accounts a month. Get in line.
+              Join the recovery waitlist.
             </p>
             <p className="mt-2 max-w-md font-mono text-[9px] leading-relaxed tracking-[0.08em] text-muted uppercase">
-              Waitlist members get first access to December and January slots. One email when a slot opens —
-              no digest, no spam.
+              Leave your email. We’ll reach out when a recovery slot opens — one email, no digest, no spam.
             </p>
           </Reveal>
 
@@ -195,29 +197,46 @@ export default function Footer() {
                 </a>
               </div>
             ) : (
-              <form onSubmit={onWaitlist} className="flex gap-2">
-                <label htmlFor="waitlist-email" className="sr-only">
-                  Work email
-                </label>
-                <input
-                  id="waitlist-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={(event) => setForm({ email: event.target.value })}
-                  placeholder="you@company.com"
-                  className="field min-w-0 flex-1"
-                />
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand px-5 font-sans text-[11px] font-semibold tracking-[0.01em] text-white transition-opacity disabled:opacity-60"
-                >
-                  {submitting ? 'Joining…' : 'Join waitlist'}
-                  <IconArrow className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </button>
-              </form>
+              <div>
+                <form onSubmit={onWaitlist} className="flex gap-2">
+                  <label htmlFor="waitlist-email" className="sr-only">
+                    Work email
+                  </label>
+                  <input
+                    id="waitlist-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={(event) => {
+                      setEmailError('')
+                      setForm({ email: event.target.value })
+                    }}
+                    maxLength={254}
+                    placeholder="you@company.com"
+                    className="field min-w-0 flex-1"
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? 'waitlist-email-error' : undefined}
+                  />
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand px-5 font-sans text-[11px] font-semibold tracking-[0.01em] text-white transition-opacity disabled:opacity-60"
+                  >
+                    {submitting ? 'Joining…' : 'Join waitlist'}
+                    <IconArrow className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </form>
+                {emailError && (
+                  <p
+                    id="waitlist-email-error"
+                    role="alert"
+                    className="mt-2 font-mono text-[8px] leading-relaxed tracking-[0.06em] text-red-600 dark:text-red-400"
+                  >
+                    {emailError}
+                  </p>
+                )}
+              </div>
             )}
             <p className="mt-2 font-mono text-[8px] tracking-[0.12em] text-muted uppercase">
               By joining you agree to our{' '}

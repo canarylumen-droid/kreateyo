@@ -16,6 +16,7 @@ import {
 import { CALENDLY_URL, CONTACT_EMAIL, SITE_URL } from '../lib/site'
 import { submitLead } from '../lib/forms'
 import { buildDirectMailto } from '../lib/emailDrafts'
+import { validateEmail } from '../lib/emailValidation'
 import { saveLastEmail } from '../lib/waitlist'
 
 const AUDIT = [
@@ -31,11 +32,12 @@ export default function ContactUs() {
   const [formData, setFormData] = useState(EMPTY)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [fallback, setFallback] = useState(null)
+  const [emailError, setEmailError] = useState('')
   const directEmail = buildDirectMailto()
 
   const handleChange = (e) => {
     setFallback(null)
-    if (e.target.name === 'email') saveLastEmail(e.target.value)
+    if (e.target.name === 'email') setEmailError('')
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
@@ -43,13 +45,27 @@ export default function ContactUs() {
     event.preventDefault()
     setIsSubmitting(true)
     setFallback(null)
-    saveLastEmail(formData.email)
+    setEmailError('')
+
+    const check = await validateEmail(formData.email)
+    if (!check.ok) {
+      const message =
+        check.reason === 'domain'
+          ? 'That email domain cannot receive mail. Check the spelling.'
+          : 'Enter a valid email address.'
+      setEmailError(message)
+      setFallback(null)
+      toast.error(message)
+      setIsSubmitting(false)
+      return
+    }
+    saveLastEmail(check.email)
 
     const result = await submitLead({
       subject: `Recovery audit request — ${formData.company || formData.name || 'website lead'} — ${formData.revenue || 'revenue to confirm'}`,
       fields: {
         name: formData.name,
-        email: formData.email,
+        email: check.email,
         company: formData.company,
         revenue: formData.revenue,
         plan: formData.plan,
@@ -218,7 +234,18 @@ export default function ContactUs() {
                     required
                     placeholder="john@company.com"
                     className="field"
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? 'email-error' : undefined}
                   />
+                  {emailError && (
+                    <p
+                      id="email-error"
+                      role="alert"
+                      className="mt-1.5 font-mono text-[8px] leading-relaxed tracking-[0.06em] text-red-600 dark:text-red-400"
+                    >
+                      {emailError}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -240,22 +267,19 @@ export default function ContactUs() {
                 </div>
                 <div>
                   <label htmlFor="revenue" className="mb-1.5 block font-mono text-[8px] tracking-[0.18em] text-muted uppercase">
-                    Annual revenue
+                    Revenue / pipeline
                   </label>
-                  <select
+                  <input
                     id="revenue"
+                    type="text"
                     name="revenue"
+                    autoComplete="off"
                     value={formData.revenue}
                     onChange={handleChange}
+                    maxLength={120}
+                    placeholder="Describe it in your own words — range, pipeline size, whatever helps."
                     className="field"
-                  >
-                    <option value="">Select range</option>
-                    <option value="Under $1M">Under $1M</option>
-                    <option value="$1M - $5M">$1M - $5M</option>
-                    <option value="$5M - $20M">$5M - $20M</option>
-                    <option value="$20M - $50M">$20M - $50M</option>
-                    <option value="$50M+">$50M+</option>
-                  </select>
+                  />
                 </div>
               </div>
 

@@ -27,7 +27,7 @@ export default function CTA() {
         <Reveal delay={0.1} y={24}>
           <h2 className="mt-7 max-w-5xl font-display text-[clamp(2.6rem,6.7vw,6.4rem)] leading-[0.9] font-semibold tracking-tight uppercase">
             <SplitWords
-              words={['Your', 'next', { text: '$2.4M', className: 'gradient-text' }]}
+              words={['Your', 'next', { text: 'win', className: 'gradient-text' }]}
               delay={0.08}
             />
             <br />

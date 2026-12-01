@@ -119,7 +119,7 @@ export default function December() {
               </div>
               <p className="mt-5 font-mono text-[9px] leading-relaxed tracking-[0.08em] text-muted uppercase">
                 <span className="text-accent">◆</span> Every conversation that goes quiet now compounds into
-                a dead thread by February. We open three accounts a month.
+                a dead thread by next quarter. We onboard a small number of accounts at a time.
               </p>
             </div>
           </Reveal>

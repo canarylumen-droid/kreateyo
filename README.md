@@ -8,7 +8,7 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 
 ## What's inside
 
-- **Dark by default** — the landing page opens in the dark theme on a fresh visit, with a persistent light/dark toggle. The light theme uses one warm cream surface system (no near-white cards) across the hero, console and forms.
+- **Automatic day/night theme** — a fresh visit starts light during the day and dark at night, based on the IP timezone (device timezone fallback). Day is 07:00–18:59 in that timezone; outside it starts dark. The manual toggle persists across the landing page, legal pages and every static SEO page. The light theme uses one warm cream surface system (no near-white cards) across the hero, console and forms.
 - **Hero with torch light** — pointer-following spotlight, aura, lens halo and a brighter grid patch under the cursor. Responsive across desktop and mobile, with the Recovery OS feed positioned high on mobile.
 - **Audnix-style cursor + ripple** — custom arrow cursor, cyan click ripple, subtle hover scale on buttons and native I-beam over form fields.
 - **Recovery OS live feed** — anonymized operator replies, real avatars, statuses, recovered values and a sparkline that draws itself.
@@ -21,7 +21,7 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 - **Lead storage** — contact and waitlist submissions are written as structured rows to Neon PostgreSQL through a Vercel function, with a CSV export and a local backup script. FormSubmit, Web3Forms and a pre-filled email draft remain as fallbacks when the API is unavailable.
 - **Protocol, FAQ, CTA and contact** — approval-first workflow, performance fee mechanics, editorial FAQ, working contact form with a pre-filled audit email fallback.
 - **Legal pages** — full Privacy, Terms and Security pages behind hash routes.
-- **Waitlist + cookie consent** — the footer waitlist stores the email and device metadata locally and sends it through the form provider (or the Neon API on Vercel); a clean, theme-aware cookie card appears after a short delay.
+- **Waitlist + cookie consent** — the footer waitlist stores only the email locally and sends it through the form provider (or the Neon API on Vercel); email syntax + MX are checked first. A clean, theme-aware cookie card appears after a short delay.
 - **Global SEO + LLM layer** — global-first metadata, Open Graph/WhatsApp image, Twitter cards, JSON-LD Organization/ProfessionalService/Offers/FAQ, a global SEO page plus Nigeria, South Africa, Africa, services, pricing, guide and about pages, `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, IndexNow key and a technical SEO audit script.
 
 ![Pricing, light](docs/screenshots/pricing-light.png)
@@ -53,7 +53,7 @@ The site is a static Vite build, so there are no SMTP credentials in the browser
 
 > The included Web3Forms key was tested and returns a 403 for browser/server requests from this environment. Activate FormSubmit (step 1) or replace `WEB3FORMS_KEY` with a valid key tied to `team@kreateyo.com`.
 
-The footer waitlist stores entries in `localStorage` under `kreateyo_waitlist`, including device/browser/screen/timezone metadata only after the user joins. Cookie consent is stored under `kreateyo_cookie_consent`. There are no ad trackers.
+The footer waitlist stores entries in `localStorage` under `kreateyo_waitlist` as email only. Cookie consent is stored under `kreateyo_cookie_consent`. Email addresses are checked for syntax and a deliverable MX record before they are sent. There are no ad trackers.
 
 ## Tech stack
 
@@ -193,7 +193,8 @@ src/
     site.js             Calendly URL, contact email, Web3Forms key
     forms.js            API → provider chain + mailto fallback
     emailDrafts.js      pre-filled audit / waitlist email templates
-    waitlist.js         device metadata, waitlist + consent storage
+    emailValidation.js  syntax + MX domain check
+    waitlist.js         waitlist + consent storage
 api/
   leads.js              Vercel function: insert lead + CSV export
 db/
@@ -237,7 +238,8 @@ The site has no SMTP server and no central database when served as a static buil
 
 `Contact form / waitlist → POST /api/leads → Neon PostgreSQL → optional email relay`
 
-- `api/leads.js` validates and inserts a structured row into `leads`.
+- `api/leads.js` validates email syntax and MX records, then inserts a structured row into `leads`.
+- The browser also checks syntax and MX before sending, so fake or typo domains are rejected before the request.
 - After a successful insert, the client pings FormSubmit as a best-effort email notification. If FormSubmit is not activated, the row is still in Neon.
 - `GET /api/leads` returns CSV when `Authorization: Bearer $ADMIN_EXPORT_TOKEN` is sent.
 - `db/schema.sql` creates the table, indexes and export view.

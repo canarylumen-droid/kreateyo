@@ -1,5 +1,8 @@
 /* global Buffer, process */
+import { resolveMx } from 'node:dns/promises'
 import { neon } from '@neondatabase/serverless'
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 const MAX_BODY_BYTES = 20_000
 const MAX_MESSAGE = 5_000
@@ -42,6 +45,25 @@ const getSql = () => {
   return neon(process.env.DATABASE_URL)
 }
 
+const domainAcceptsMail = async (domain) => {
+  let timer
+  try {
+    const rows = await Promise.race([
+      resolveMx(domain),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Object.assign(new Error('DNS timeout'), { code: 'ETIMEOUT' })), 2500)
+      }),
+    ])
+    return Array.isArray(rows) && rows.some((row) => row.exchange && row.exchange !== '.')
+  } catch (error) {
+    if (error?.code === 'ENOTFOUND' || error?.code === 'ENODATA') return false
+    // Temporary resolver trouble should not reject a real lead.
+    return true
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 const setCors = (req, res) => {
   const origin = process.env.ALLOWED_ORIGIN
   if (!origin) return
@@ -82,8 +104,12 @@ export default async function handler(req, res) {
     if (clean(body.website)) return sendJson(res, 200, { ok: true })
 
     const email = clean(body.email, 254).toLowerCase()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!EMAIL_RE.test(email)) {
       return sendJson(res, 400, { ok: false, error: 'A valid email is required' })
+    }
+    const domain = email.slice(email.lastIndexOf('@') + 1)
+    if (!(await domainAcceptsMail(domain))) {
+      return sendJson(res, 422, { ok: false, error: 'Email domain cannot receive mail' })
     }
 
     const metadata = { ...body }
@@ -100,8 +126,6 @@ export default async function handler(req, res) {
       'website',
     ]
     known.forEach((key) => delete metadata[key])
-    metadata.user_agent = clean(req.headers['user-agent'], 500)
-    metadata.referrer = clean(req.headers.referer || body.referrer, 500)
 
     const source = clean(body.source, 80) || 'website'
     const name = clean(body.name, 120)

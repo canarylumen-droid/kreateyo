@@ -15,15 +15,15 @@ const PAGES = {
       {
         heading: 'The short version',
         body: [
-          'We collect what you submit through our forms, the device details attached to a waitlist entry, and the business data you give us access to during an engagement.',
+          'We collect what you submit through our forms and the business data you give us access to during an engagement.',
           'We do not sell data, run ad pixels, or use your conversations to train public models. You can ask us to delete your data at any time.',
         ],
       },
       {
         heading: 'What we collect',
         body: [
-          'Contact and audit requests: name, work email, company, annual revenue band, plan interest, timeline and the message you send us.',
-          'Waitlist entries: your email plus device and context metadata — device type, browser, operating system, screen size, timezone, referrer, page and timestamp.',
+          'Contact and audit requests: name, work email, company, annual revenue or pipeline description, plan interest, timeline and the message you send us.',
+          'Waitlist entries: your email.',
           'Preferences: your theme choice and cookie consent value, stored locally in your browser.',
           'Engagement data: email threads, CRM records, call summaries, proposals and related business context you authorise us to read.',
         ],
@@ -40,20 +40,14 @@ const PAGES = {
         heading: 'Cookies & local storage',
         body: [
           'This site uses local storage for four things: remembering your light or dark theme, storing your cookie choice, saving a waitlist entry so you do not have to submit it twice, and remembering the last email you entered so a pre-filled email draft can open with it.',
+          'On a first visit, we may ask ipwho.is for an approximate timezone so the site can start in a day or night theme. The timezone is cached locally for 12 hours. It is used only for the theme, not for advertising or profiling.',
           'There are no advertising pixels or third-party analytics scripts on this site. If that changes, it will be opt-in and this page will be updated first.',
-        ],
-      },
-      {
-        heading: 'Device data on the waitlist',
-        body: [
-          'When you join the waitlist, we attach device metadata to the entry so we can prioritise support, detect abuse and understand which environments our users work in.',
-          'It is stored in your browser and sent to our form processor or lead database together with your email. You can ask us to remove it with your waitlist entry.',
         ],
       },
       {
         heading: 'Who processes data for us',
         body: [
-          'Form delivery: FormSubmit or Web3Forms (AJAX form services) as fallbacks. Lead database: Neon PostgreSQL, accessed through our Vercel serverless function. Email: our business email provider. Hosting and infrastructure: Vercel and our static host. Enrichment and AI providers only where needed to deliver an engagement (for example Apollo, Clay, Clearbit, OpenAI or Anthropic).',
+          'Form delivery: FormSubmit or Web3Forms (AJAX form services) as fallbacks. Lead database: Neon PostgreSQL, accessed through our Vercel serverless function. Email: our business email provider. Hosting and infrastructure: Vercel and our static host. Theme lookup: ipwho.is (approximate timezone from your IP; no account or ad tracking). Email validation: Google Public DNS (MX lookup for the email domain; no message content). Enrichment and AI providers only where needed to deliver an engagement (for example Apollo, Clay, Clearbit, OpenAI or Anthropic).',
           'Each processor is bound by contract to use data only for the service we request. We do not sell or rent personal data.',
         ],
       },

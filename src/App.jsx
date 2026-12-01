@@ -24,12 +24,15 @@ const getInitialTheme = () => {
   try {
     const forced = new URLSearchParams(window.location.search).get('theme')
     if (forced === 'dark' || forced === 'light') return forced
+    const shared = window.kreateyoTheme?.getTheme?.()
+    if (shared === 'dark' || shared === 'light') return shared
     const saved = localStorage.getItem('theme')
-    if (saved === 'dark' || saved === 'light') return saved
+    const userChoice = localStorage.getItem('kreateyo_theme_choice') === '1'
+    if (userChoice && (saved === 'dark' || saved === 'light')) return saved
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
   } catch {
-    return 'dark'
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
   }
-  return 'dark'
 }
 
 const getLegalRoute = () => {
@@ -41,13 +44,38 @@ const getLegalRoute = () => {
 }
 
 const App = () => {
-  const [theme, setTheme] = useState(getInitialTheme)
+  const [theme, setThemeState] = useState(getInitialTheme)
   const [legalRoute, setLegalRoute] = useState(getLegalRoute)
+
+  const changeTheme = (next) => {
+    if (next !== 'dark' && next !== 'light') return
+    setThemeState(next)
+    if (window.kreateyoTheme?.setTheme) {
+      window.kreateyoTheme.setTheme(next, { persist: true })
+    } else {
+      document.documentElement.classList.toggle('dark', next === 'dark')
+      try {
+        localStorage.setItem('theme', next)
+        localStorage.setItem('kreateyo_theme_choice', '1')
+      } catch {
+        // storage can be unavailable in private mode
+      }
+    }
+  }
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
-    localStorage.setItem('theme', theme)
+    document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
   }, [theme])
+
+  useEffect(() => {
+    const onTheme = (event) => {
+      const next = event.detail?.theme
+      if (next === 'dark' || next === 'light') setThemeState(next)
+    }
+    window.addEventListener('kreateyo:theme', onTheme)
+    return () => window.removeEventListener('kreateyo:theme', onTheme)
+  }, [])
 
   useEffect(() => {
     const onHash = () => {
@@ -90,10 +118,10 @@ const App = () => {
       />
 
       {legalRoute ? (
-        <LegalPage type={legalRoute} theme={theme} setTheme={setTheme} />
+        <LegalPage type={legalRoute} theme={theme} setTheme={changeTheme} />
       ) : (
         <>
-          <Navbar theme={theme} setTheme={setTheme} />
+          <Navbar theme={theme} setTheme={changeTheme} />
 
           <main>
             <Hero />
