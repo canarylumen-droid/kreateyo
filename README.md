@@ -132,7 +132,8 @@ The site is wired for global discovery, not just one country:
 - `llms.txt` and `llms-full.txt` provide a factual, structured knowledge file for LLMs, including pricing, services, limitations, comparison guidance and instructions not to invent #1 claims or fake offices.
 - `robots.txt` allows Googlebot, Bingbot and AI crawlers, and references the sitemap.
 - `sitemap.xml` lists every SEO page.
-- IndexNow is wired for Bing/Yandex/Naver: after deployment run `npm run seo:indexnow`. The key file is in `public/` and must remain accessible at the live domain.
+- IndexNow is wired for Bing/Yandex/Naver: after deployment run `npm run seo:postdeploy` (or `npm run seo:indexnow` if the site is already live). The key file is in `public/` and must remain accessible at the live domain.
+- Deployment automation: `npm run deploy` builds and npm automatically runs `postdeploy`, which waits for the live sitemap and submits IndexNow. The GitHub Action `.github/workflows/indexnow.yml` does the same on every push to `main` after the host finishes deploying. It skips with a warning if the domain is not live; set `INDEXNOW_STRICT=1` to make that a failure.
 - Internal links from the React footer and every static page connect the global, regional, service, pricing, guide and about pages.
 
 **No hidden keyword text or cloaking.** The regional/global content is real, visible content on crawlable URLs. Hidden text is a Google spam risk, so it was intentionally not used.
@@ -154,7 +155,7 @@ Competitor-brand and "alternative" queries (ReplyFlow, Audnix AI, Instantly) are
 2. In Google Search Console, add the domain property, copy the verification meta tag token, and run `npm run seo:gsc YOUR_TOKEN` (or insert the meta tag at the marked comment in `index.html`).
 3. Submit `https://kreateyo.com/sitemap.xml`.
 4. Use URL Inspection to request indexing for `/`, `/global/`, `/compare/`, the three comparison pages, `/best-revenue-recovery-agencies/`, `/agencies/`, `/b2b-saas/`, the three location pages, `/services/revenue-recovery/`, `/pricing/`, the guide and `/about/`.
-5. Submit the same sitemap in Bing Webmaster Tools and run `npm run seo:indexnow` after the site is live.
+5. Submit the same sitemap in Bing Webmaster Tools. After deployment, `npm run seo:postdeploy` (or the GitHub Action on `main`) waits for the live sitemap and submits IndexNow; the workflow is in `.github/workflows/indexnow.yml`.
 6. Validate structured data with Google Rich Results Test and run Lighthouse SEO on `/` plus one static page.
 7. Add real client reviews/case studies and earn backlinks from agency directories, partner sites and industry publications. That off-page work is what turns technical readiness into rankings.
 
@@ -208,10 +209,13 @@ public/
   site.webmanifest
   [indexnow-key].txt    IndexNow verification key
 docs/screenshots/       README screenshots
+.github/workflows/      post-deploy IndexNow automation
 scripts/
   generate-seo-pages.mjs
   seo-audit.mjs
   indexnow-submit.mjs
+  postdeploy-seo.mjs
+  set-search-console-token.mjs
   og-card.html
   icon.html
 ```
@@ -222,7 +226,7 @@ scripts/
 2. Update `SITE_URL` in `src/lib/site.js`, the canonical URL and `og:image` URLs in `index.html` to the live domain so WhatsApp/LinkedIn fetch the preview from the right host.
 3. Activate the FormSubmit email or swap in a valid Web3Forms key.
 4. Set up `https://calendly.com/kreateyo` before launch (all CTAs currently point there).
-5. Complete the Search Console/indexing checklist above and run `npm run seo:indexnow` after the domain is live.
+5. Complete the Search Console/indexing checklist above. On Vercel/Netlify auto-deploy from `main`, the IndexNow GitHub Action runs after the push and waits for the live sitemap; for manual deployments run `npm run seo:postdeploy` after upload. `npm run deploy` also triggers the postdeploy hook automatically.
 
 ## Notes on claims
 

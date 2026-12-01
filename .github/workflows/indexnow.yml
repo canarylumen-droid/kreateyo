@@ -1,0 +1,24 @@
+name: Post-deploy IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wait for deployment and submit IndexNow
+        run: node scripts/postdeploy-seo.mjs
+        env:
+          SITE_URL: https://kreateyo.com
+          INDEXNOW_WAIT_ATTEMPTS: "24"
+          INDEXNOW_DELAY_MS: "10000"

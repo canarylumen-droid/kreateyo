@@ -8,9 +8,12 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "deploy": "npm run build",
+    "postdeploy": "node scripts/postdeploy-seo.mjs",
     "seo:pages": "node scripts/generate-seo-pages.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:indexnow": "node scripts/indexnow-submit.mjs",
+    "seo:postdeploy": "node scripts/postdeploy-seo.mjs",
     "seo:gsc": "node scripts/set-search-console-token.mjs"
   },
   "dependencies": {
