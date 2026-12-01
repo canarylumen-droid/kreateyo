@@ -34,7 +34,7 @@ const NOTES = [
     role: 'Head of Sales',
     company: 'Logistics platform',
     avatar: avatarThree,
-    metric: '$1.1M ARR retained',
+    metric: '2 renewals saved 80 days early',
   },
 ]
 
@@ -53,7 +53,7 @@ export default function Testimonials() {
           tag="Operator notes"
           title="Trust is"
           stroke="earned in threads."
-          note="Names shortened, companies withheld. Quotes and screenshots shared with permission — no paid actors, no stock praise."
+          note="Names shortened, companies withheld. Quotes are anonymized operator feedback; portraits are illustrative. Screenshot-style reply is anonymized and reconstructed from a recovered thread."
         />
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
