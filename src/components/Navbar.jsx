@@ -5,6 +5,7 @@ import KreateyoLogo from './ui/KreateyoLogo'
 import MagneticButton from './ui/MagneticButton'
 import { IconArrow, IconClose, IconMenu } from './ui/Icons'
 import { CALENDLY_URL } from '../lib/site'
+import { buildDirectMailto } from '../lib/emailDrafts'
 
 const LINKS = [
   { label: 'Services', href: '#services' },
@@ -17,6 +18,7 @@ const LINKS = [
 export default function Navbar({ theme, setTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const directEmail = buildDirectMailto()
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.3 })
 
@@ -129,7 +131,7 @@ export default function Navbar({ theme, setTheme }) {
 
             <div className="mt-auto space-y-4 border-t border-line pt-5">
               <a
-                href="mailto:team@kreateyo.com"
+                href={directEmail}
                 className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase"
               >
                 team@kreateyo.com

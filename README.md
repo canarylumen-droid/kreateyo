@@ -18,9 +18,10 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 - **Editable offer ladder** — free Recovery Audit, Recovery Sprint ($600/mo + performance), Recovery OS ($800/mo + performance) and a custom embedded pod for agencies.
 - **Real integrations** — 136 real provider logos in marquees, six filterable categories, and a read/write wiring diagram.
 - **Proof** — recovery case cards with animated charts, radar and thread visuals; operator notes with portraits; a screenshot-style recovered reply and a verified-results panel.
-- **Protocol, FAQ, CTA and contact** — approval-first workflow, performance fee mechanics, editorial FAQ, working contact form with mailto fallback.
+- **Lead storage** — contact and waitlist submissions are written as structured rows to Neon PostgreSQL through a Vercel function, with a CSV export and a local backup script. FormSubmit, Web3Forms and a pre-filled email draft remain as fallbacks when the API is unavailable.
+- **Protocol, FAQ, CTA and contact** — approval-first workflow, performance fee mechanics, editorial FAQ, working contact form with a pre-filled audit email fallback.
 - **Legal pages** — full Privacy, Terms and Security pages behind hash routes.
-- **Waitlist + cookie consent** — the footer waitlist stores the email and device metadata locally and sends it through the form provider; a clean, theme-aware cookie card appears after a short delay.
+- **Waitlist + cookie consent** — the footer waitlist stores the email and device metadata locally and sends it through the form provider (or the Neon API on Vercel); a clean, theme-aware cookie card appears after a short delay.
 - **Global SEO + LLM layer** — global-first metadata, Open Graph/WhatsApp image, Twitter cards, JSON-LD Organization/ProfessionalService/Offers/FAQ, a global SEO page plus Nigeria, South Africa, Africa, services, pricing, guide and about pages, `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, IndexNow key and a technical SEO audit script.
 
 ![Pricing, light](docs/screenshots/pricing-light.png)
@@ -190,8 +191,15 @@ src/
     LegalPage.jsx       privacy / terms / security
   lib/
     site.js             Calendly URL, contact email, Web3Forms key
-    forms.js            provider chain + mailto fallback
+    forms.js            API → provider chain + mailto fallback
+    emailDrafts.js      pre-filled audit / waitlist email templates
     waitlist.js         device metadata, waitlist + consent storage
+api/
+  leads.js              Vercel function: insert lead + CSV export
+db/
+  schema.sql            Neon table, indexes and export view
+vercel.json             Vercel build/output/function config
+.env.example            Neon + export token template
 public/
   og.png                1200x630 social share image
   favicon.svg
@@ -218,17 +226,45 @@ scripts/
   indexnow-submit.mjs
   postdeploy-seo.mjs
   set-search-console-token.mjs
+  export-leads.mjs
   og-card.html
   icon.html
 ```
+
+## Lead storage (Neon + Vercel)
+
+The site has no SMTP server and no central database when served as a static build. On Vercel, the flow is:
+
+`Contact form / waitlist → POST /api/leads → Neon PostgreSQL → optional email relay`
+
+- `api/leads.js` validates and inserts a structured row into `leads`.
+- `GET /api/leads` returns CSV when `Authorization: Bearer $ADMIN_EXPORT_TOKEN` is sent.
+- `db/schema.sql` creates the table, indexes and export view.
+- `scripts/export-leads.mjs` writes a local `data/leads-YYYY-MM-DD.csv` backup (gitignored).
+
+When the API is unavailable (GitHub Pages, offline API), the client falls back in order: FormSubmit → Web3Forms → a pre-filled `mailto:team@kreateyo.com` draft. The draft includes the submitted details, plan/timeline choices and the five questions the first call should answer. The sender's last known email is pre-filled when available.
+
+Neon setup:
+
+1. Create a Neon project and run `db/schema.sql` in the SQL editor.
+2. Import the repo into Vercel (or run `vercel link`).
+3. Add `DATABASE_URL` (pooled Neon connection string) and `ADMIN_EXPORT_TOKEN` in Vercel → Settings → Environment Variables.
+4. Deploy. `vercel.json` builds `dist` and deploys `api/leads.js`.
+5. Download the CSV:
+   `curl -H "Authorization: Bearer $ADMIN_EXPORT_TOKEN" "https://kreateyo.com/api/leads" -o leads.csv`
+   or locally after filling `.env` from `.env.example`: `npm run db:export`.
+
+Do not commit `.env`. The CSV is an export, not a blob inside Postgres — rows stay queryable and can be exported whenever needed.
+
+If you want the GitHub Pages mirror to write to Neon too, build it with `VITE_API_URL=https://your-vercel-app.vercel.app/api/leads` and set `ALLOWED_ORIGIN=https://canarylumen-droid.github.io` in Vercel. Without that, the mirror uses the email fallbacks.
 
 ## Deployment notes
 
 **Public preview / mirror:** https://canarylumen-droid.github.io/ — hosted on GitHub Pages, independent of the local PC. The canonical SEO URL remains `https://kreateyo.com/` until the real domain is connected.
 
-1. Deploy the Vite build to Vercel, Netlify or Cloudflare Pages. Make sure clean directory URLs are served from the static files (for example `/global/` serves `dist/global/index.html`) and that no catch-all rewrite sends those paths to the SPA shell.
+1. Deploy the Vite build to Vercel (recommended; it runs the Neon lead API). Netlify, Cloudflare Pages or GitHub Pages still work as static hosts, but will use the email fallback instead of the database.
 2. Update `SITE_URL` in `src/lib/site.js`, the canonical URL and `og:image` URLs in `index.html` to the live domain so WhatsApp/LinkedIn fetch the preview from the right host.
-3. Activate the FormSubmit email or swap in a valid Web3Forms key.
+3. Set up the Neon API (above) and/or activate FormSubmit as an email relay. Web3Forms needs a valid key.
 4. Set up `https://calendly.com/kreateyo` before launch (all CTAs currently point there).
 5. Complete the Search Console/indexing checklist above. On Vercel/Netlify auto-deploy from `main`, the IndexNow GitHub Action runs after the push and waits for the live sitemap; for manual deployments run `npm run seo:postdeploy` after upload. `npm run deploy` also triggers the postdeploy hook automatically.
 

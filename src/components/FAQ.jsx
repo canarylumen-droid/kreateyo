@@ -4,6 +4,7 @@ import Reveal from './ui/Reveal'
 import SplitWords from './ui/SplitWords'
 import { IconArrow, IconMail } from './ui/Icons'
 import { CALENDLY_URL, CONTACT_EMAIL } from '../lib/site'
+import { buildDirectMailto } from '../lib/emailDrafts'
 
 const FAQS = [
   {
@@ -46,6 +47,7 @@ const FAQS = [
 
 export default function FAQ() {
   const [open, setOpen] = useState(0)
+  const directEmail = buildDirectMailto()
 
   return (
     <section id="faq" className="relative scroll-mt-24 border-b border-line py-24 lg:py-32">
@@ -72,7 +74,7 @@ export default function FAQ() {
                 <div className="mt-8 max-w-sm border border-line bg-surface/70 p-5 shadow-[var(--card-shadow)]">
                   <p className="font-mono text-[9px] tracking-[0.18em] text-muted uppercase">Still uncertain?</p>
                   <a
-                    href={`mailto:${CONTACT_EMAIL}`}
+                    href={directEmail}
                     className="group mt-3 flex items-center gap-3 font-display text-lg font-semibold tracking-tight transition-colors hover:text-accent"
                   >
                     <IconMail className="h-4 w-4 text-accent" />

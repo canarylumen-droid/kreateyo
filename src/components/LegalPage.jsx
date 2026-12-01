@@ -10,7 +10,7 @@ const PAGES = {
     title: 'Privacy, in plain English.',
     intro:
       'Kreateyo handles two kinds of data: what you send us to get a recovery audit, and what we read from your pipeline once you engage us. We keep both minimal, secure and yours.',
-    updated: '30 November 2026',
+    updated: '1 December 2026',
     sections: [
       {
         heading: 'The short version',
@@ -22,7 +22,7 @@ const PAGES = {
       {
         heading: 'What we collect',
         body: [
-          'Contact and audit requests: name, work email, company, annual revenue band and the message you send us.',
+          'Contact and audit requests: name, work email, company, annual revenue band, plan interest, timeline and the message you send us.',
           'Waitlist entries: your email plus device and context metadata — device type, browser, operating system, screen size, timezone, referrer, page and timestamp.',
           'Preferences: your theme choice and cookie consent value, stored locally in your browser.',
           'Engagement data: email threads, CRM records, call summaries, proposals and related business context you authorise us to read.',
@@ -39,7 +39,7 @@ const PAGES = {
       {
         heading: 'Cookies & local storage',
         body: [
-          'This site uses local storage for three things: remembering your light or dark theme, storing your cookie choice, and saving a waitlist entry so you do not have to submit it twice.',
+          'This site uses local storage for four things: remembering your light or dark theme, storing your cookie choice, saving a waitlist entry so you do not have to submit it twice, and remembering the last email you entered so a pre-filled email draft can open with it.',
           'There are no advertising pixels or third-party analytics scripts on this site. If that changes, it will be opt-in and this page will be updated first.',
         ],
       },
@@ -47,13 +47,13 @@ const PAGES = {
         heading: 'Device data on the waitlist',
         body: [
           'When you join the waitlist, we attach device metadata to the entry so we can prioritise support, detect abuse and understand which environments our users work in.',
-          'It is stored in your browser and sent to our form processor together with your email. You can ask us to remove it with your waitlist entry.',
+          'It is stored in your browser and sent to our form processor or lead database together with your email. You can ask us to remove it with your waitlist entry.',
         ],
       },
       {
         heading: 'Who processes data for us',
         body: [
-          'Form delivery: FormSubmit or Web3Forms (AJAX form services). Email: our business email provider. Hosting and infrastructure: our hosting provider. Enrichment and AI providers only where needed to deliver an engagement (for example Apollo, Clay, Clearbit, OpenAI or Anthropic).',
+          'Form delivery: FormSubmit or Web3Forms (AJAX form services) as fallbacks. Lead database: Neon PostgreSQL, accessed through our Vercel serverless function. Email: our business email provider. Hosting and infrastructure: Vercel and our static host. Enrichment and AI providers only where needed to deliver an engagement (for example Apollo, Clay, Clearbit, OpenAI or Anthropic).',
           'Each processor is bound by contract to use data only for the service we request. We do not sell or rent personal data.',
         ],
       },
@@ -201,7 +201,7 @@ const PAGES = {
       {
         heading: 'Subprocessors',
         body: [
-          'We use a small set of processors for form delivery, email, hosting and enrichment. A current list and data processing agreements are available on request before an engagement begins.',
+          'We use a small set of processors for form delivery, email, database, hosting and enrichment. A current list and data processing agreements are available on request before an engagement begins.',
         ],
       },
       {

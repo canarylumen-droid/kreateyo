@@ -15,6 +15,8 @@ import {
 } from './ui/Icons'
 import { CALENDLY_URL, CONTACT_EMAIL, SITE_URL } from '../lib/site'
 import { submitLead } from '../lib/forms'
+import { buildDirectMailto } from '../lib/emailDrafts'
+import { saveLastEmail } from '../lib/waitlist'
 
 const AUDIT = [
   { icon: IconScan, label: '25,000-record thread scan' },
@@ -23,15 +25,17 @@ const AUDIT = [
   { icon: IconChart, label: 'Recoverable-revenue projection' },
 ]
 
-const EMPTY = { name: '', email: '', company: '', revenue: '', message: '' }
+const EMPTY = { name: '', email: '', company: '', revenue: '', plan: '', timeline: '', message: '' }
 
 export default function ContactUs() {
   const [formData, setFormData] = useState(EMPTY)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [fallback, setFallback] = useState(null)
+  const directEmail = buildDirectMailto()
 
   const handleChange = (e) => {
     setFallback(null)
+    if (e.target.name === 'email') saveLastEmail(e.target.value)
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
@@ -39,14 +43,17 @@ export default function ContactUs() {
     event.preventDefault()
     setIsSubmitting(true)
     setFallback(null)
+    saveLastEmail(formData.email)
 
     const result = await submitLead({
-      subject: `Recovery audit request — ${formData.company || formData.name || 'website lead'}`,
+      subject: `Recovery audit request — ${formData.company || formData.name || 'website lead'} — ${formData.revenue || 'revenue to confirm'}`,
       fields: {
         name: formData.name,
         email: formData.email,
         company: formData.company,
         revenue: formData.revenue,
+        plan: formData.plan,
+        timeline: formData.timeline,
         message: formData.message,
         source: 'Contact form',
         page: `${SITE_URL}/#contact-us`,
@@ -136,7 +143,7 @@ export default function ContactUs() {
 
               <p className="font-mono text-[9px] tracking-[0.2em] text-muted uppercase">Direct line</p>
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
+                href={directEmail}
                 className="group mt-3 flex items-center gap-3 transition-colors hover:text-accent"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-paper">
@@ -248,6 +255,43 @@ export default function ContactUs() {
                     <option value="$5M - $20M">$5M - $20M</option>
                     <option value="$20M - $50M">$20M - $50M</option>
                     <option value="$50M+">$50M+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="plan" className="mb-1.5 block font-mono text-[8px] tracking-[0.18em] text-muted uppercase">
+                    Plan interest
+                  </label>
+                  <select
+                    id="plan"
+                    name="plan"
+                    value={formData.plan}
+                    onChange={handleChange}
+                    className="field"
+                  >
+                    <option value="">Not sure yet</option>
+                    <option value="Free audit">Free audit</option>
+                    <option value="Recovery Sprint — $600/mo">Recovery Sprint — $600/mo</option>
+                    <option value="Recovery OS — $800/mo">Recovery OS — $800/mo</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="timeline" className="mb-1.5 block font-mono text-[8px] tracking-[0.18em] text-muted uppercase">
+                    Timeline
+                  </label>
+                  <select
+                    id="timeline"
+                    name="timeline"
+                    value={formData.timeline}
+                    onChange={handleChange}
+                    className="field"
+                  >
+                    <option value="">Exploring</option>
+                    <option value="ASAP">ASAP</option>
+                    <option value="This quarter">This quarter</option>
+                    <option value="Next quarter">Next quarter</option>
                   </select>
                 </div>
               </div>

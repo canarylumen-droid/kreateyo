@@ -14,9 +14,11 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:indexnow": "node scripts/indexnow-submit.mjs",
     "seo:postdeploy": "node scripts/postdeploy-seo.mjs",
-    "seo:gsc": "node scripts/set-search-console-token.mjs"
+    "seo:gsc": "node scripts/set-search-console-token.mjs",
+    "db:export": "node --env-file=.env scripts/export-leads.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.1.12",
     "framer-motion": "^12.23.12",
     "motion": "^12.23.12",

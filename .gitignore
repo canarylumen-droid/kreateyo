@@ -11,6 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+.vercel
+
+# Local env / database exports
+.env
+.env.*
+!.env.example
+data/
 
 # Editor directories and files
 .vscode/*

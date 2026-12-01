@@ -4,6 +4,7 @@ import Reveal from './ui/Reveal'
 import KreateyoLogo from './ui/KreateyoLogo'
 import { IconArrow, IconCheck, IconMail } from './ui/Icons'
 import { CALENDLY_URL, CONTACT_EMAIL } from '../lib/site'
+import { buildDirectMailto } from '../lib/emailDrafts'
 import { submitLead } from '../lib/forms'
 import { getConsent, getDeviceMeta, saveWaitlistEntry } from '../lib/waitlist'
 
@@ -91,6 +92,13 @@ export default function Footer() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [submitting, setSubmitting] = useState(false)
   const [joined, setJoined] = useState(null)
+  const directEmail = buildDirectMailto()
+  const columns = COLUMNS.map((column) => ({
+    ...column,
+    links: column.links.map((link) =>
+      link.label === 'Email us' ? { ...link, href: directEmail } : link,
+    ),
+  }))
 
   const onWaitlist = async (event) => {
     event.preventDefault()
@@ -104,9 +112,11 @@ export default function Footer() {
 
     const result = await submitLead({
       subject: 'Kreateyo waitlist — new entry',
+      template: 'waitlist',
       fields: {
         name: 'Waitlist entry',
         email,
+        source: 'Waitlist',
         device: meta.device,
         browser: meta.browser,
         os: meta.os,
@@ -228,7 +238,7 @@ export default function Footer() {
               conversations, customers and pipeline you already paid for.
             </p>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={directEmail}
               className="group mt-6 inline-flex items-center gap-2.5 font-mono text-[10px] tracking-[0.14em] text-ink uppercase transition-colors hover:text-accent"
             >
               <IconMail className="h-3.5 w-3.5 text-accent" />
@@ -284,7 +294,7 @@ export default function Footer() {
             </div>
           </Reveal>
 
-          {COLUMNS.map((column, i) => (
+          {columns.map((column, i) => (
             <Reveal key={column.title} delay={0.08 * (i + 1)} y={16} className="lg:col-span-2 last:lg:col-span-3">
               <p className="font-mono text-[8px] tracking-[0.22em] text-muted uppercase">{column.title}</p>
               <ul className="mt-4 space-y-2.5">

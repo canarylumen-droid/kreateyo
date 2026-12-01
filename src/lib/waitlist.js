@@ -1,5 +1,28 @@
 const WAITLIST_KEY = 'kreateyo_waitlist'
 const CONSENT_KEY = 'kreateyo_cookie_consent'
+const LAST_EMAIL_KEY = 'kreateyo_last_email'
+
+export const saveLastEmail = (email) => {
+  const normalized = String(email || '').trim().toLowerCase()
+  if (!normalized) return ''
+  try {
+    localStorage.setItem(LAST_EMAIL_KEY, normalized)
+  } catch {
+    // storage can be unavailable in private mode
+  }
+  return normalized
+}
+
+export const getLastEmail = () => {
+  try {
+    const direct = localStorage.getItem(LAST_EMAIL_KEY)
+    if (direct) return direct
+    const entries = getWaitlist()
+    return entries.length ? entries[entries.length - 1].email || '' : ''
+  } catch {
+    return ''
+  }
+}
 
 export const getDeviceMeta = () => {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
@@ -55,6 +78,7 @@ export const saveWaitlistEntry = (email, meta = {}) => {
       // storage can be unavailable in private mode — submission still goes out
     }
   }
+  saveLastEmail(normalized)
 
   return { saved: !exists, count: getWaitlist().length }
 }

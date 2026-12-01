@@ -1,11 +1,20 @@
-import { CONTACT_EMAIL, WEB3FORMS_KEY } from './site'
+import { CONTACT_EMAIL, WEB3FORMS_KEY } from './site.js'
+import { buildLeadMailto } from './emailDrafts.js'
 
 const FORM_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+const API_ENDPOINT =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || '/api/leads'
 
-export const buildMailto = (subject, lines) => {
-  const body = lines.join('\n')
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+async function tryApi(fields, subject) {
+  const response = await fetch(API_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...fields, subject }),
+  })
+  if (!response.ok) return false
+  const payload = await response.json().catch(() => null)
+  return Boolean(payload && payload.ok)
 }
 
 const toFormData = (fields, subject) => {
@@ -54,16 +63,22 @@ async function tryWeb3Forms(fields, subject) {
 }
 
 /**
- * Client-side form delivery with two providers and a mailto fallback.
- * FormSubmit allows CORS and needs one activation email per recipient address.
- * Web3Forms uses the access key in site.js. If both services fail, the caller
- * gets a pre-filled mailto draft so a lead is never silently lost.
+ * Lead delivery chain:
+ *   1. /api/leads (Vercel + Neon) when deployed with the database
+ *   2. FormSubmit relay (email)
+ *   3. Web3Forms relay (email)
+ *   4. Pre-filled mailto draft so a lead is never silently lost
+ * FormSubmit needs one activation email per recipient address. Web3Forms
+ * uses the access key in site.js.
  */
-export async function submitLead({ fields, subject }) {
-  const lines = Object.entries(fields)
-    .filter(([, value]) => value != null && String(value).trim() !== '')
-    .map(([key, value]) => `${key.replace(/_/g, ' ')}: ${value}`)
-  const mailto = buildMailto(subject, lines)
+export async function submitLead({ fields, subject, template = 'audit' }) {
+  const mailto = buildLeadMailto({ fields, subject, template })
+
+  try {
+    if (await tryApi(fields, subject)) return { ok: true }
+  } catch {
+    // static host or API offline — fall through to the relay providers
+  }
 
   try {
     if (await tryFormSubmit(fields, subject)) return { ok: true }
