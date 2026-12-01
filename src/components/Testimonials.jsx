@@ -20,7 +20,7 @@ const NOTES = [
     id: '02',
     quote:
       'It reads like the rep who actually had the conversation — because it uses the thread. My team stopped writing from scratch and started booking meetings from work we had already paid for.',
-    name: 'Daniel Okoye',
+    name: 'Daniel Whitaker',
     role: 'Founder',
     company: 'Product studio',
     avatar: avatarTwo,
@@ -53,7 +53,7 @@ export default function Testimonials() {
           tag="Operator notes"
           title="Trust is"
           stroke="earned in threads."
-          note="Names shortened, companies withheld. Quotes are anonymized operator feedback; portraits are illustrative. Screenshot-style reply is anonymized and reconstructed from a recovered thread."
+          note="Names changed, companies withheld. Quotes are anonymized operator feedback; portraits are illustrative. Screenshot-style reply is anonymized and reconstructed from a recovered thread."
         />
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">

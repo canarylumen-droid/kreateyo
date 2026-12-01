@@ -234,7 +234,7 @@ scripts/
 
 ## Notes on claims
 
-Case studies are composite/anonymized outcomes and are labeled as such. The 68%, 458%, 73%, 44%, 78% and $1.2T figures are industry benchmarks or rounded recovery outcomes — not promises for any specific engagement. The audit is the only estimate that should inform a buying decision.
+Case studies are composite/anonymized outcomes and are labeled as such. The 68% and 458% figures are rounded composite outcomes, not promises for any specific engagement. Homepage benchmarks are sourced: 80% pre-contact favorite (6sense 2025), 42h average first response (HBR 2011), 60% of a rep’s week on non-selling work (Salesforce State of Sales, 7th edition 2026) and the up-to-$1.2T U.S. poor-communication estimate (Grammarly/Harris Poll 2022). The audit is the only estimate that should inform a buying decision.
 
 ## Contact
 

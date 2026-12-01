@@ -6,30 +6,30 @@ import { IconArrow } from './ui/Icons'
 
 const LEAKS = [
   {
-    value: 73,
+    value: 80,
     suffix: '%',
-    title: 'of leads never receive systematic follow-up',
-    desc: 'The deal goes cold in your CRM while everyone chases the next shiny inbound form.',
+    title: 'of B2B deals go to the vendor buyers already favor',
+    desc: 'The shortlist is often set before a rep joins the conversation. The pipeline you already own is your best route back in.',
   },
   {
-    value: 44,
-    suffix: '%',
-    title: 'of sales reps quit after a single follow-up',
-    desc: 'No second call. No third email. Just silence where revenue used to be.',
+    value: 42,
+    suffix: 'h',
+    title: 'average wait for a first B2B lead response',
+    desc: 'By then the buyer has often already chosen. The thread you forgot is someone else’s customer.',
   },
   {
-    value: 78,
+    value: 60,
     suffix: '%',
-    title: 'of buyers pick the first vendor to respond',
-    desc: 'Speed beats superiority. Your dormant database is packed with both.',
+    title: 'of a rep’s week goes to non-selling work',
+    desc: 'Admin, context hunting and re-reading threads crowd out the conversations that actually close.',
   },
   {
     value: 1.2,
     prefix: '$',
     suffix: 'T',
     decimals: 1,
-    title: 'lost to silence every single year',
-    desc: 'Not to competitors. To unopened threads and forgotten follow-ups.',
+    title: 'lost to poor communication every year',
+    desc: 'A Grammarly/Harris Poll study estimates U.S. businesses lose up to $1.2T a year to ineffective communication — including unopened threads and forgotten follow-ups.',
   },
 ]
 
@@ -116,9 +116,50 @@ export default function Problem() {
             ))}
 
             <Reveal delay={0.2} y={16}>
-              <p className="pt-5 font-mono text-[9px] tracking-[0.16em] text-muted uppercase">
-                Industry benchmarks · not promises
-              </p>
+              <div className="pt-5">
+                <p className="font-mono text-[9px] tracking-[0.16em] text-muted uppercase">
+                  Industry research · not promises
+                </p>
+                <p className="mt-2 max-w-lg font-mono text-[8px] leading-relaxed tracking-[0.06em] text-muted/80">
+                  Sources:{' '}
+                  <a
+                    href="https://6sense.com/science-of-b2b/getting-to-yes-why-vendors-win-and-how-buying-groups-agree/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-line underline-offset-2 transition-colors hover:text-accent"
+                  >
+                    6sense 2025
+                  </a>
+                  {' · '}
+                  <a
+                    href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-line underline-offset-2 transition-colors hover:text-accent"
+                  >
+                    HBR 2011
+                  </a>
+                  {' · '}
+                  <a
+                    href="https://www.salesforce.com/resources/research-reports/state-of-sales/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-line underline-offset-2 transition-colors hover:text-accent"
+                  >
+                    Salesforce 2026
+                  </a>
+                  {' · '}
+                  <a
+                    href="https://martechseries.com/sales-marketing/sales-enablement/unified-communications/grammarly-and-harris-poll-research-estimates-u-s-businesses-lose-1-2-trillion-annually-to-poor-communication/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-line underline-offset-2 transition-colors hover:text-accent"
+                  >
+                    Grammarly / Harris Poll 2022
+                  </a>
+                  . Directional benchmarks; your audit measures the real number.
+                </p>
+              </div>
             </Reveal>
           </div>
         </div>
