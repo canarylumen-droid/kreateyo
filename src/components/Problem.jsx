@@ -120,7 +120,7 @@ export default function Problem() {
                 <p className="font-mono text-[9px] tracking-[0.16em] text-muted uppercase">
                   Industry research · not promises
                 </p>
-                <p className="mt-2 max-w-lg font-mono text-[8px] leading-relaxed tracking-[0.06em] text-muted/80">
+                <p className="mt-2 max-w-xl font-mono text-[9px] leading-relaxed tracking-[0.06em] text-muted">
                   Sources:{' '}
                   <a
                     href="https://6sense.com/science-of-b2b/getting-to-yes-why-vendors-win-and-how-buying-groups-agree/"
