@@ -20,7 +20,7 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 - **Protocol, FAQ, CTA and contact** — approval-first workflow, performance fee mechanics, editorial FAQ, working contact form with mailto fallback.
 - **Legal pages** — full Privacy, Terms and Security pages behind hash routes.
 - **Waitlist + cookie consent** — the footer waitlist stores the email and device metadata locally and sends it through the form provider; a clean, theme-aware cookie card appears after a short delay.
-- **SEO + LLM ready** — Open Graph/WhatsApp image, Twitter cards, JSON-LD Organization, ProfessionalService, offers and FAQ, `llms.txt`, `robots.txt`, `sitemap.xml`, web manifest and a generated Apple touch icon.
+- **Global SEO + LLM layer** — global-first metadata, Open Graph/WhatsApp image, Twitter cards, JSON-LD Organization/ProfessionalService/Offers/FAQ, a global SEO page plus Nigeria, South Africa, Africa, services, pricing, guide and about pages, `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, IndexNow key and a technical SEO audit script.
 
 ![Pricing, light](docs/screenshots/pricing-light.png)
 
@@ -89,11 +89,76 @@ Static preview query params:
 
 ## Routes
 
-The main page is `/`. Legal pages are hash routes so the site stays deployable as a static SPA:
+The main app is `/`. These static, crawlable pages are generated into `public/` and are included in `sitemap.xml`:
+
+- `/global/` — global revenue recovery agency
+- `/compare/` — comparison hub
+- `/compare/reply-flow/`
+- `/compare/audnix-ai/`
+- `/compare/instantly/`
+- `/best-revenue-recovery-agencies/`
+- `/locations/nigeria/`
+- `/locations/south-africa/`
+- `/locations/africa/`
+- `/services/revenue-recovery/`
+- `/agencies/`
+- `/b2b-saas/`
+- `/pricing/`
+- `/guides/how-to-choose-a-revenue-recovery-agency/`
+- `/about/`
+
+The legal pages are hash routes so the interactive app stays deployable as a static SPA:
 
 - `/#/privacy`
 - `/#/terms`
 - `/#/security`
+
+Regenerate the static SEO pages after editing their content:
+
+```bash
+npm run seo:pages
+npm run seo:audit
+```
+
+## Global SEO / LLM ranking
+
+The site is wired for global discovery, not just one country:
+
+![Global SEO page](docs/screenshots/seo-global.png)
+
+- Global-first title, description, H1 content, Organization and ProfessionalService schema with `areaServed` for Worldwide, Nigeria, South Africa and Africa.
+- Dedicated `/global/`, `/agencies/`, `/b2b-saas/`, location, service, pricing, guide and about pages with unique copy, FAQs, breadcrumbs, canonical URLs, Open Graph data and Service/Article/AboutPage schema.
+- **Competitor comparison cluster** at `/compare/`, `/compare/reply-flow/`, `/compare/audnix-ai/` and `/compare/instantly/` — factual, non-disparaging comparison pages with tables and FAQ schema for alternative/brand queries. They explain category differences (cold outreach vs AI sales agent vs managed recovery) instead of making unsupported #1 claims.
+- `llms.txt` and `llms-full.txt` provide a factual, structured knowledge file for LLMs, including pricing, services, limitations, comparison guidance and instructions not to invent #1 claims or fake offices.
+- `robots.txt` allows Googlebot, Bingbot and AI crawlers, and references the sitemap.
+- `sitemap.xml` lists every SEO page.
+- IndexNow is wired for Bing/Yandex/Naver: after deployment run `npm run seo:indexnow`. The key file is in `public/` and must remain accessible at the live domain.
+- Internal links from the React footer and every static page connect the global, regional, service, pricing, guide and about pages.
+
+**No hidden keyword text or cloaking.** The regional/global content is real, visible content on crawlable URLs. Hidden text is a Google spam risk, so it was intentionally not used.
+
+Ranking is not guaranteed by code. It requires the site to be deployed to `kreateyo.com` (or another real domain), indexed, linked from credible sites, and supported by reviews/case studies and fresh content. Technical SEO and LLM-readable content are the foundation; authority and distribution decide placement.
+
+Local verification completed on 2026-12-01:
+
+- `npm run seo:audit`: all 16 page checks pass (titles, descriptions, canonical URLs, one H1, Organization/FAQ schema, internal links and sitemap coverage).
+- Lighthouse on `/global/`, `/compare/reply-flow/` and `/best-revenue-recovery-agencies/`: **SEO 100, Best Practices 100, Accessibility 100.**
+- Lighthouse on the React home page: **SEO 100, Best Practices 100.**
+- The domain `kreateyo.com` is not live yet, so Google/Bing ranking positions cannot be tested until deployment and indexing.
+
+Competitor-brand and "alternative" queries (ReplyFlow, Audnix AI, Instantly) are addressed with fair comparison pages, not fake rankings or hidden text. Being first for millions of generic requests is not a switch; paid search can buy the top slot immediately, while organic position depends on domain authority, backlinks, reviews, content freshness and competition. The comparison cluster plus `llms.txt` gives search engines and LLMs the facts they need to cite Kreateyo when the query fits, but no honest agency can guarantee first place for every request.
+
+### Search Console / indexing checklist
+
+1. Deploy to `kreateyo.com` or update the canonical/OG URLs and `SITE_URL` to the real domain.
+2. In Google Search Console, add the domain property, copy the verification meta tag token, and run `npm run seo:gsc YOUR_TOKEN` (or insert the meta tag at the marked comment in `index.html`).
+3. Submit `https://kreateyo.com/sitemap.xml`.
+4. Use URL Inspection to request indexing for `/`, `/global/`, `/compare/`, the three comparison pages, `/best-revenue-recovery-agencies/`, `/agencies/`, `/b2b-saas/`, the three location pages, `/services/revenue-recovery/`, `/pricing/`, the guide and `/about/`.
+5. Submit the same sitemap in Bing Webmaster Tools and run `npm run seo:indexnow` after the site is live.
+6. Validate structured data with Google Rich Results Test and run Lighthouse SEO on `/` plus one static page.
+7. Add real client reviews/case studies and earn backlinks from agency directories, partner sites and industry publications. That off-page work is what turns technical readiness into rankings.
+
+Current local audit: **all static SEO page checks pass** (titles, descriptions, canonical URLs, one H1, Organization schema, FAQ schema, internal links and sitemap coverage). `npm run seo:audit` shows the table.
 
 ## Project structure
 
@@ -128,20 +193,36 @@ public/
   og.png                1200x630 social share image
   favicon.svg
   apple-touch-icon.png
+  seo.css               static SEO page design system
+  global/               global SEO page
+  compare/              comparison hub + ReplyFlow, Audnix AI, Instantly pages
+  locations/            Nigeria, South Africa, Africa
+  services/             revenue recovery service page
+  guides/               how-to-choose guide
+  pricing/              pricing page
+  about/                about page
   llms.txt
+  llms-full.txt
   robots.txt
   sitemap.xml
   site.webmanifest
+  [indexnow-key].txt    IndexNow verification key
 docs/screenshots/       README screenshots
-scripts/                OG-card source and icon source
+scripts/
+  generate-seo-pages.mjs
+  seo-audit.mjs
+  indexnow-submit.mjs
+  og-card.html
+  icon.html
 ```
 
 ## Deployment notes
 
-1. Deploy the Vite build to Vercel, Netlify or Cloudflare Pages.
+1. Deploy the Vite build to Vercel, Netlify or Cloudflare Pages. Make sure clean directory URLs are served from the static files (for example `/global/` serves `dist/global/index.html`) and that no catch-all rewrite sends those paths to the SPA shell.
 2. Update `SITE_URL` in `src/lib/site.js`, the canonical URL and `og:image` URLs in `index.html` to the live domain so WhatsApp/LinkedIn fetch the preview from the right host.
 3. Activate the FormSubmit email or swap in a valid Web3Forms key.
 4. Set up `https://calendly.com/kreateyo` before launch (all CTAs currently point there).
+5. Complete the Search Console/indexing checklist above and run `npm run seo:indexnow` after the domain is live.
 
 ## Notes on claims
 

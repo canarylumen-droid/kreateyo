@@ -11,7 +11,7 @@ export default function KreateyoLogo({ className = 'h-8', wordmark = true, anima
   )
 
   return (
-    <div className={`flex items-center gap-2.5 ${className}`} aria-label="Kreateyo">
+    <div className={`flex items-center gap-2.5 ${className}`} role="img" aria-label="Kreateyo">
       {animated ? (
         <motion.span
           className="flex h-full items-center"

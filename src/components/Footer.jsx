@@ -11,19 +11,24 @@ const COLUMNS = [
   {
     title: 'System',
     links: [
+      { label: 'Revenue recovery services', href: '/services/revenue-recovery/' },
+      { label: 'Pricing', href: '/pricing/' },
       { label: 'Lead recovery', href: '#services' },
       { label: 'Churn prevention', href: '#services' },
-      { label: 'Multi-thread intel', href: '#services' },
       { label: 'Integrations', href: '#integrations' },
-      { label: 'Pricing', href: '#pricing' },
     ],
   },
   {
     title: 'Company',
     links: [
+      { label: 'About Kreateyo', href: '/about/' },
+      { label: 'For agencies', href: '/agencies/' },
+      { label: 'For B2B SaaS', href: '/b2b-saas/' },
+      { label: 'Best recovery agencies', href: '/best-revenue-recovery-agencies/' },
+      { label: 'How to choose an agency', href: '/guides/how-to-choose-a-revenue-recovery-agency/' },
+      { label: 'Compare alternatives', href: '/compare/' },
       { label: 'Results', href: '#our-work' },
       { label: 'Testimonials', href: '#testimonials' },
-      { label: 'Protocol', href: '#protocol' },
       { label: 'FAQ', href: '#faq' },
     ],
   },
@@ -260,6 +265,22 @@ export default function Footer() {
             <p className="mt-5 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-muted uppercase">
               From $600/month · $800 full OS + performance · no new leads
             </p>
+
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[8px] tracking-[0.1em] uppercase">
+              <span className="text-muted">Serving</span>
+              <a href="/global/" className="text-accent transition-opacity hover:opacity-70">
+                Global
+              </a>
+              <a href="/locations/nigeria/" className="text-accent transition-opacity hover:opacity-70">
+                Nigeria
+              </a>
+              <a href="/locations/south-africa/" className="text-accent transition-opacity hover:opacity-70">
+                South Africa
+              </a>
+              <a href="/locations/africa/" className="text-accent transition-opacity hover:opacity-70">
+                Africa
+              </a>
+            </div>
           </Reveal>
 
           {COLUMNS.map((column, i) => (

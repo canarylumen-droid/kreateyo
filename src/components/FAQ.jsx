@@ -7,6 +7,10 @@ import { CALENDLY_URL, CONTACT_EMAIL } from '../lib/site'
 
 const FAQS = [
   {
+    q: 'Do you work globally?',
+    a: 'Yes. Kreateyo is a global, remote-first revenue recovery agency. We work with B2B teams across the Americas, EMEA, Africa and APAC, scheduling messages in the recipient’s working hours. We also have dedicated pages for Nigeria, South Africa and Africa.',
+  },
+  {
     q: 'Is this lead generation?',
     a: 'No. We never sell you new leads. Every dollar we recover comes from conversations, trials, proposals and customers already in your systems. Your ad spend is untouched.',
   },
