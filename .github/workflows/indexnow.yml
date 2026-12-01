@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: 20
       - name: Wait for deployment and submit IndexNow
+        # The workflow stays green while kreateyo.com is not live yet.
+        # Set INDEXNOW_STRICT=1 once the domain is connected if failures should block.
+        continue-on-error: true
         run: node scripts/postdeploy-seo.mjs
         env:
           SITE_URL: https://kreateyo.com
