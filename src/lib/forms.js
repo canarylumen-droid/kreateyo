@@ -34,6 +34,7 @@ async function tryFormSubmit(fields, subject) {
     method: 'POST',
     body: toFormData(fields, subject),
     headers: { Accept: 'application/json' },
+    keepalive: true,
   })
   const raw = await response.text()
   let payload = null
@@ -77,11 +78,8 @@ export async function submitLead({ fields, subject, template = 'audit' }) {
   try {
     if (await tryApi(fields, subject)) {
       // Database is the source of truth; FormSubmit is a best-effort email ping.
-      try {
-        await tryFormSubmit(fields, subject)
-      } catch {
-        // the lead is already stored in Neon
-      }
+      // Do not make the UI wait for the optional notification.
+      tryFormSubmit(fields, subject).catch(() => {})
       return { ok: true }
     }
   } catch {

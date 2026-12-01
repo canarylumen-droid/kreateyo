@@ -122,6 +122,9 @@ export default function Footer() {
     }
 
     const { saved } = saveWaitlistEntry(check.email)
+    setJoined({ email: check.email, saved, delivered: null, mailto: null })
+    setForm(EMPTY_FORM)
+    setSubmitting(false)
     toast.success(saved ? 'You’re on the waitlist.' : 'You’re already on the list.', {
       id: 'waitlist',
       duration: 5000,
@@ -138,6 +141,13 @@ export default function Footer() {
       },
     })
 
+    setJoined({
+      email: check.email,
+      saved,
+      delivered: result.ok,
+      mailto: result.mailto || null,
+    })
+
     if (!result.ok) {
       toast('Saved your spot. Opening an email draft so we can confirm it.', {
         id: 'waitlist',
@@ -148,9 +158,6 @@ export default function Footer() {
         window.location.href = result.mailto
       }, 900)
     }
-    setJoined({ email: check.email, delivered: result.ok, mailto: result.mailto || null })
-    setForm(EMPTY_FORM)
-    setSubmitting(false)
   }
 
   return (
@@ -173,19 +180,21 @@ export default function Footer() {
 
           <Reveal y={14} delay={0.1} className="w-full max-w-md">
             {joined ? (
-              <div className="border border-emerald-500/25 bg-emerald-500/[0.06] p-5">
+              <div className="border border-emerald-500/25 bg-emerald-500/[0.06] p-5" aria-live="polite">
                 <p className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white">
                     <IconCheck className="h-3.5 w-3.5" />
                   </span>
-                  {joined.delivered ? 'You’re on the list.' : 'One click to finish.'}
+                  {joined.saved === false ? 'You’re already on the list.' : 'You’re on the list.'}
                 </p>
                 <p className="mt-2 font-mono text-[9px] leading-relaxed tracking-[0.06em] text-muted uppercase">
-                  {joined.delivered
-                    ? `We’ll reach out at ${joined.email} when a slot opens. Want to skip the queue?`
-                    : `Your spot is saved on this device for ${joined.email}. Send the pre-filled email so we can confirm it.`}
+                  {joined.delivered === null
+                    ? `Saving your spot for ${joined.email}…`
+                    : joined.delivered
+                      ? `Saved for ${joined.email}. We’ll reach out when a slot opens. Want to skip the queue?`
+                      : `Your spot is saved on this device for ${joined.email}. Send the pre-filled email so we can confirm it.`}
                 </p>
-                {!joined.delivered && joined.mailto && (
+                {joined.delivered === false && joined.mailto && (
                   <a
                     href={joined.mailto}
                     className="mt-3 flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] text-accent uppercase"
@@ -246,13 +255,15 @@ export default function Footer() {
                 )}
               </div>
             )}
-            <p className="mt-2 font-mono text-[8px] tracking-[0.12em] text-muted uppercase">
-              By joining you agree to our{' '}
-              <a href="#/privacy" className="text-accent hover:underline">
-                privacy policy
-              </a>
-              . Unsubscribe anytime.
-            </p>
+            {!joined && (
+              <p className="mt-2 font-mono text-[8px] tracking-[0.12em] text-muted uppercase">
+                By joining you agree to our{' '}
+                <a href="#/privacy" className="text-accent hover:underline">
+                  privacy policy
+                </a>
+                . Unsubscribe anytime.
+              </p>
+            )}
           </Reveal>
         </div>
 
