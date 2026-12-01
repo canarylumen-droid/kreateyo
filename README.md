@@ -18,6 +18,7 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 - **Editable offer ladder** — free Recovery Audit, Recovery Sprint ($600/mo + performance), Recovery OS ($800/mo + performance) and a custom embedded pod for agencies.
 - **Real integrations** — 136 real provider logos in marquees, six filterable categories, and a read/write wiring diagram.
 - **Proof** — recovery case cards with animated charts, radar and thread visuals; operator notes with portraits; a screenshot-style recovered reply and a verified-results panel.
+- **Holographic footer wordmark** — the giant Kreateyo wordmark carries a six-colour gradient with a slow spectrum drift, a soft aura and a moving colour line; hover speeds the shimmer, and the colour stays visible without hover on touch devices. Reduced-motion is respected.
 - **Protocol, FAQ, CTA and contact** — approval-first workflow, performance fee mechanics, editorial FAQ, working contact form with mailto fallback.
 - **Legal pages** — full Privacy, Terms and Security pages behind hash routes.
 - **Waitlist + cookie consent** — the footer waitlist stores the email and device metadata locally and sends it through the form provider; a clean, theme-aware cookie card appears after a short delay.
@@ -26,6 +27,10 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 ![Pricing, light](docs/screenshots/pricing-light.png)
 
 ![Mobile hero](docs/screenshots/mobile-frame.png)
+
+![Holographic footer wordmark, dark](docs/screenshots/footer-holo-dark-clean.png)
+
+![Holographic footer wordmark, light](docs/screenshots/footer-holo-light-clean.png)
 
 ## Pricing model
 

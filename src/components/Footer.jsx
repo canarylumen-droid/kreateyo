@@ -307,12 +307,16 @@ export default function Footer() {
         </div>
 
         {/* giant wordmark */}
-        <div className="group relative select-none overflow-hidden border-t border-line pt-8 pb-2">
-          <div className="relative">
+        <div className="footer-wordmark group relative select-none overflow-hidden border-t border-line pt-8 pb-2">
+          <div className="relative isolate">
+            <div className="footer-wordmark-aura" aria-hidden="true" />
             <span className="text-stroke block font-display text-[clamp(3.4rem,13.5vw,12.5rem)] leading-[0.8] font-semibold tracking-[-0.03em] uppercase opacity-80">
               Kreateyo.
             </span>
-            <span className="gradient-text pointer-events-none absolute inset-0 block font-display text-[clamp(3.4rem,13.5vw,12.5rem)] leading-[0.8] font-semibold tracking-[-0.03em] uppercase opacity-0 transition-opacity duration-700 group-hover:opacity-100">
+            <span
+              aria-hidden="true"
+              className="footer-wordmark-fill pointer-events-none absolute inset-0 block font-display text-[clamp(3.4rem,13.5vw,12.5rem)] leading-[0.8] font-semibold tracking-[-0.03em] uppercase"
+            >
               Kreateyo.
             </span>
           </div>
