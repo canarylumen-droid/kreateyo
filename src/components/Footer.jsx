@@ -122,6 +122,10 @@ export default function Footer() {
     }
 
     const { saved } = saveWaitlistEntry(check.email)
+    toast.success(saved ? 'You’re on the waitlist.' : 'You’re already on the list.', {
+      id: 'waitlist',
+      duration: 5000,
+    })
 
     const result = await submitLead({
       subject: 'Kreateyo waitlist — new entry',
@@ -134,11 +138,15 @@ export default function Footer() {
       },
     })
 
-    if (result.ok) {
-      toast.success(saved ? 'You’re on the waitlist.' : 'That email is already on the list.')
-    } else {
-      toast('Saved your spot. Opening an email draft so we can confirm it.', { icon: '✉️' })
-      window.location.href = result.mailto
+    if (!result.ok) {
+      toast('Saved your spot. Opening an email draft so we can confirm it.', {
+        id: 'waitlist',
+        icon: '✉️',
+        duration: 6000,
+      })
+      setTimeout(() => {
+        window.location.href = result.mailto
+      }, 900)
     }
     setJoined({ email: check.email, delivered: result.ok, mailto: result.mailto || null })
     setForm(EMPTY_FORM)

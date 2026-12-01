@@ -77,12 +77,19 @@ export default function ContactUs() {
     })
 
     if (result.ok) {
-      toast.success('Received. We’ll come back with your recovery numbers within 24 hours.')
+      toast.success('Received. We’ll come back with your recovery numbers within 24 hours.', {
+        duration: 6000,
+      })
       setFormData(EMPTY)
     } else {
       setFallback(result.mailto)
-      toast('Opening your email app so you can send this directly to the team.', { icon: '✉️' })
-      window.location.href = result.mailto
+      toast('Opening your email app so you can send this directly to the team.', {
+        icon: '✉️',
+        duration: 6000,
+      })
+      setTimeout(() => {
+        window.location.href = result.mailto
+      }, 900)
     }
 
     setIsSubmitting(false)

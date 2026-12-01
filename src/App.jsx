@@ -104,7 +104,10 @@ const App = () => {
     <div className="relative min-h-screen bg-paper text-ink antialiased">
       <Toaster
         position="bottom-right"
+        gutter={10}
+        containerStyle={{ zIndex: 10000 }}
         toastOptions={{
+          duration: 5500,
           style: {
             background: 'var(--surface)',
             color: 'var(--ink)',
@@ -113,6 +116,12 @@ const App = () => {
             fontSize: '11px',
             letterSpacing: '0.02em',
             borderRadius: '10px',
+          },
+          success: {
+            iconTheme: { primary: '#10b981', secondary: '#ffffff' },
+          },
+          error: {
+            iconTheme: { primary: '#ef4444', secondary: '#ffffff' },
           },
         }}
       />
