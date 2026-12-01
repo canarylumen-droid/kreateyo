@@ -15,6 +15,7 @@
     "seo:indexnow": "node scripts/indexnow-submit.mjs",
     "seo:postdeploy": "node scripts/postdeploy-seo.mjs",
     "seo:gsc": "node scripts/set-search-console-token.mjs",
+    "db:check": "node --env-file=.env scripts/check-db.mjs",
     "db:export": "node --env-file=.env scripts/export-leads.mjs"
   },
   "dependencies": {

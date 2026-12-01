@@ -228,6 +228,7 @@ scripts/
   postdeploy-seo.mjs
   set-search-console-token.mjs
   export-leads.mjs
+  check-db.mjs
   og-card.html
   icon.html
 ```
@@ -253,9 +254,10 @@ Neon setup:
 2. Import the repo into Vercel (or run `vercel link`).
 3. Add `DATABASE_URL` (pooled Neon connection string) and `ADMIN_EXPORT_TOKEN` in Vercel → Settings → Environment Variables.
 4. Deploy. `vercel.json` builds `dist` and deploys `api/leads.js`.
-5. Download the CSV:
+5. Verify the connection locally: fill `.env` from `.env.example`, then run `npm run db:check`. It should print `Neon connection: OK` and the `leads` row count.
+6. Download the CSV:
    `curl -H "Authorization: Bearer $ADMIN_EXPORT_TOKEN" "https://kreateyo.com/api/leads" -o leads.csv`
-   or locally after filling `.env` from `.env.example`: `npm run db:export`.
+   or locally after filling `.env`: `npm run db:export`.
 
 Do not commit `.env`. The CSV is an export, not a blob inside Postgres — rows stay queryable and can be exported whenever needed.
 
