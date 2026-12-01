@@ -15,9 +15,9 @@ const ROWS = [
     value: '$18.4K',
   },
   {
-    initials: 'DK',
+    initials: 'DW',
     photo: danielPhoto,
-    name: 'Daniel K. · CTO',
+    name: 'Daniel W. · CTO',
     snippet: '“Send over pricing again…”',
     age: '96d silent',
     status: 'REPLIED',
