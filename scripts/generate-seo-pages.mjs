@@ -965,7 +965,7 @@ const pages = [
           'Most sales teams are not short of activity. They are short of context and follow-through. A rep juggles email, CRM notes, call summaries and the next fire; the thread that went quiet after a good demo is nobody\'s priority. The pipeline looks busy, but the recoverable revenue sits untouched.',
           'Objection memory is another leak. The pricing pushback, the security question, the champion who moved roles - all of it lives in a thread nobody reads before the next attempt. When a deal resurfaces, the team starts from zero.',
         ],
-        note: 'Industry benchmarks: 44% of reps stop after one follow-up; 73% of leads never receive systematic follow-up. The exact numbers for your team come from your audit.',
+        note: 'Industry research: 60% of a rep’s week goes to non-selling work (Salesforce, 2026); the average first B2B response takes 42 hours (HBR, 2011). The exact numbers for your team come from your audit.',
       },
       {
         heading: 'Where sales teams lose revenue',

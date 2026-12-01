@@ -14,7 +14,7 @@ const AUDIENCES = [
     pain: 'A trial goes quiet on day three. Expansion stalls. Renewal risk appears only when procurement calls. The whole story is already in your CRM and product data — nobody has time to read it.',
     run: ['Trial reactivation', 'Activation rescue', 'Renewal churn radar'],
     intel: ['Product usage decay', 'Support sentiment', 'Buying-committee changes'],
-    stat: '73% of trials never get a human follow-up.',
+    stat: 'Most trials never get a human follow-up.',
   },
   {
     id: 'agencies',
@@ -24,7 +24,7 @@ const AUDIENCES = [
     pain: 'The pitch ends, the deck lands, and the thread dies. New business keeps chasing new logos while six figures of warm work sits in sent mail, already paid for.',
     run: ['Proposal revival', 'Dormant client win-backs', 'Referral re-entry'],
     intel: ['Scope changes', 'Buying signals', 'Relationship history'],
-    stat: '44% of proposals never receive a second touch.',
+    stat: 'Most proposals get one send and no second touch.',
   },
   {
     id: 'local',
@@ -34,7 +34,7 @@ const AUDIENCES = [
     pain: 'A missed call. An unread DM. A quote sent on WhatsApp that never got followed up. Local buyers pick the first operator who answers — not the one with the best offer.',
     run: ['Missed-call rescue', 'Quote follow-up', 'Seasonal win-backs'],
     intel: ['Call transcripts', 'Booking history', 'Review sentiment'],
-    stat: '78% of customers choose the first business to respond.',
+    stat: 'Most local buyers choose the first business that responds.',
   },
   {
     id: 'founders',
@@ -54,7 +54,7 @@ const AUDIENCES = [
     pain: 'Reps juggle the inbox, CRM notes, call summaries and the next fire. The thread that went quiet after a good demo is nobody\'s priority, the objection history is never re-read, and managers can only see the deals that are still moving — not the revenue hiding in silence.',
     run: ['Stalled-deal queues', 'No-reply recovery', 'Manager pipeline reviews'],
     intel: ['Thread sentiment', 'Deal silence', 'Owner activity'],
-    stat: '44% of sales reps stop after one follow-up.',
+    stat: 'Most reps stop after one follow-up.',
   },
   {
     id: 'enterprise',
@@ -64,7 +64,7 @@ const AUDIENCES = [
     pain: 'Eight stakeholders, two engaged. A champion changes roles. Procurement “pauses”. By the time legal circles back, the committee has moved on and your competitor is in the room.',
     run: ['Committee mapping', 'Multi-thread revival', 'Churn prevention'],
     intel: ['Org charts', 'Job changes', 'Risk signals'],
-    stat: 'Only 2.1 of 8.2 stakeholders are engaged in the average deal.',
+    stat: 'Only a fraction of the buying committee is engaged.',
   },
 ]
 
