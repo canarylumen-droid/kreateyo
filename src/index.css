@@ -22,13 +22,6 @@
   --torch-line: rgba(80, 68, 229, 0.24);
   --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.62) inset, 0 22px 48px -34px rgba(28, 20, 45, 0.4),
     0 2px 8px rgba(28, 20, 45, 0.05);
-  --holo-1: #6d28d9;
-  --holo-2: #0e7490;
-  --holo-3: #047857;
-  --holo-4: #b45309;
-  --holo-5: #be123c;
-  --holo-6: #7c3aed;
-  --footer-wordmark-opacity: 0.72;
 }
 
 .dark {
@@ -49,13 +42,6 @@
   --torch-ring: rgba(165, 150, 255, 0.12);
   --torch-line: rgba(181, 168, 255, 0.3);
   --card-shadow: 0 24px 60px -44px rgba(0, 0, 0, 0.9);
-  --holo-1: #a78bfa;
-  --holo-2: #22d3ee;
-  --holo-3: #34d399;
-  --holo-4: #fbbf24;
-  --holo-5: #fb7185;
-  --holo-6: #c4b5fd;
-  --footer-wordmark-opacity: 0.7;
 }
 
 @theme {
@@ -174,92 +160,6 @@
   background-clip: text;
   color: transparent;
   animation: shimmer 7s linear infinite;
-}
-
-/* Footer holographic wordmark */
-.footer-wordmark {
-  isolation: isolate;
-}
-
-.footer-wordmark-fill {
-  background: linear-gradient(
-    100deg,
-    var(--holo-1) 0%,
-    var(--holo-2) 8%,
-    var(--holo-3) 16%,
-    var(--holo-4) 24%,
-    var(--holo-5) 32%,
-    var(--holo-6) 40%,
-    var(--holo-1) 48%,
-    var(--holo-2) 56%,
-    var(--holo-3) 64%,
-    var(--holo-4) 72%,
-    var(--holo-5) 80%,
-    var(--holo-6) 88%,
-    var(--holo-1) 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: footer-spectrum 16s linear infinite;
-  opacity: var(--footer-wordmark-opacity);
-  filter: drop-shadow(0 0 18px rgba(124, 108, 255, 0.22));
-  transition:
-    opacity 700ms ease,
-    filter 700ms ease;
-}
-
-.footer-wordmark:hover .footer-wordmark-fill {
-  opacity: 1;
-  animation-duration: 4.5s;
-  filter:
-    drop-shadow(0 0 22px rgba(34, 211, 238, 0.35))
-    drop-shadow(0 0 70px rgba(124, 108, 255, 0.35));
-}
-
-.footer-wordmark-aura {
-  position: absolute;
-  inset: -12% -3%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(38% 70% at 18% 55%, rgba(139, 92, 246, 0.55), transparent 70%),
-    radial-gradient(32% 60% at 42% 45%, rgba(34, 211, 238, 0.42), transparent 70%),
-    radial-gradient(30% 62% at 66% 60%, rgba(52, 211, 153, 0.38), transparent 70%),
-    radial-gradient(34% 60% at 86% 45%, rgba(251, 113, 133, 0.45), transparent 70%);
-  filter: blur(48px);
-  opacity: 0.4;
-  animation: footer-aura 12s ease-in-out infinite alternate;
-  transition: opacity 700ms ease;
-}
-
-.footer-wordmark:hover .footer-wordmark-aura {
-  opacity: 0.9;
-}
-
-.footer-wordmark::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  pointer-events: none;
-  opacity: 0.55;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--holo-1) 14%,
-    var(--holo-2) 28%,
-    var(--holo-3) 42%,
-    var(--holo-4) 56%,
-    var(--holo-5) 70%,
-    var(--holo-6) 84%,
-    transparent 100%
-  );
-  background-size: 220% auto;
-  animation: shimmer 12s linear infinite;
 }
 
 .card {
@@ -566,22 +466,6 @@
 @keyframes shimmer {
   to {
     background-position: 220% center;
-  }
-}
-@keyframes footer-spectrum {
-  to {
-    background-position: 200% center;
-  }
-}
-@keyframes footer-aura {
-  0% {
-    transform: translate3d(-2%, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -3%, 0) scale(1.04);
-  }
-  100% {
-    transform: translate3d(-1%, 2%, 0) scale(1.02);
   }
 }
 @keyframes grid-pan {
