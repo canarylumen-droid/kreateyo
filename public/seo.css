@@ -49,6 +49,8 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.65;
+  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -164,6 +166,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.01em;
   box-shadow: 0 10px 40px -12px var(--glow);
+  white-space: nowrap;
   transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
 
@@ -678,6 +681,39 @@ footer {
   }
   .foot-bottom {
     padding: 14px 18px 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-inner {
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 18px;
+  }
+  .brand svg {
+    width: 23px;
+    height: 25px;
+  }
+  .top nav {
+    gap: 8px;
+  }
+  .top nav .btn {
+    gap: 6px;
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 360px) {
+  .top nav .btn .arrow {
+    display: none;
   }
 }
 
