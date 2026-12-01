@@ -47,7 +47,7 @@ const PAGES = {
       {
         heading: 'Who processes data for us',
         body: [
-          'Form delivery: FormSubmit or Web3Forms (AJAX form services) as fallbacks. Lead database: Neon PostgreSQL, accessed through our Vercel serverless function. Email: our business email provider. Hosting and infrastructure: Vercel and our static host. Theme lookup: ipwho.is (approximate timezone from your IP; no account or ad tracking). Email validation: Google Public DNS (MX lookup for the email domain; no message content). Enrichment and AI providers only where needed to deliver an engagement (for example Apollo, Clay, Clearbit, OpenAI or Anthropic).',
+          'Form delivery: FormSubmit or Web3Forms (AJAX form services) as fallbacks. Lead database: Neon PostgreSQL, accessed through our Vercel serverless function. Email: our business email provider. Hosting and infrastructure: Vercel and our static host. Theme lookup: ipwho.is (approximate timezone from your IP; no account or ad tracking). Email validation: Google Public DNS for the browser MX lookup and our server DNS resolver for the server check (domain only; no message content). Enrichment and AI providers only where needed to deliver an engagement (for example Apollo, Clay, Clearbit, OpenAI or Anthropic).',
           'Each processor is bound by contract to use data only for the service we request. We do not sell or rent personal data.',
         ],
       },
