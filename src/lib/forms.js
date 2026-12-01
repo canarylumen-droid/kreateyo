@@ -75,7 +75,15 @@ export async function submitLead({ fields, subject, template = 'audit' }) {
   const mailto = buildLeadMailto({ fields, subject, template })
 
   try {
-    if (await tryApi(fields, subject)) return { ok: true }
+    if (await tryApi(fields, subject)) {
+      // Database is the source of truth; FormSubmit is a best-effort email ping.
+      try {
+        await tryFormSubmit(fields, subject)
+      } catch {
+        // the lead is already stored in Neon
+      }
+      return { ok: true }
+    }
   } catch {
     // static host or API offline — fall through to the relay providers
   }

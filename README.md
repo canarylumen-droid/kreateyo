@@ -238,6 +238,7 @@ The site has no SMTP server and no central database when served as a static buil
 `Contact form / waitlist → POST /api/leads → Neon PostgreSQL → optional email relay`
 
 - `api/leads.js` validates and inserts a structured row into `leads`.
+- After a successful insert, the client pings FormSubmit as a best-effort email notification. If FormSubmit is not activated, the row is still in Neon.
 - `GET /api/leads` returns CSV when `Authorization: Bearer $ADMIN_EXPORT_TOKEN` is sent.
 - `db/schema.sql` creates the table, indexes and export view.
 - `scripts/export-leads.mjs` writes a local `data/leads-YYYY-MM-DD.csv` backup (gitignored).
