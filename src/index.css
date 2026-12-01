@@ -4,13 +4,13 @@
 @custom-variant dark (&:where(.dark &));
 
 :root {
-  --paper: #f2eee4;
-  --surface: #fcfaf4;
-  --surface-2: #ebe5d8;
+  --paper: #f1ebdf;
+  --surface: #f8f2e6;
+  --surface-2: #e8dfcf;
   --ink: #0b0a0e;
-  --muted: #524d45;
-  --line: rgba(11, 10, 14, 0.13);
-  --line-strong: rgba(11, 10, 14, 0.26);
+  --muted: #4f4a42;
+  --line: rgba(11, 10, 14, 0.14);
+  --line-strong: rgba(11, 10, 14, 0.28);
   --stroke: rgba(11, 10, 14, 0.3);
   --accent: #5044e5;
   --accent-bright: #6a58ff;
@@ -20,8 +20,8 @@
   --torch-core: rgba(11, 114, 133, 0.16);
   --torch-ring: rgba(80, 68, 229, 0.16);
   --torch-line: rgba(80, 68, 229, 0.24);
-  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 22px 48px -34px rgba(28, 20, 45, 0.38),
-    0 2px 8px rgba(28, 20, 45, 0.04);
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.62) inset, 0 22px 48px -34px rgba(28, 20, 45, 0.4),
+    0 2px 8px rgba(28, 20, 45, 0.05);
 }
 
 .dark {

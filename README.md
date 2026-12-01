@@ -8,6 +8,7 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 
 ## What's inside
 
+- **Dark by default** — the landing page opens in the dark theme on a fresh visit, with a persistent light/dark toggle. The light theme uses one warm cream surface system (no near-white cards) across the hero, console and forms.
 - **Hero with torch light** — pointer-following spotlight, aura, lens halo and a brighter grid patch under the cursor. Responsive across desktop and mobile, with the Recovery OS feed positioned high on mobile.
 - **Audnix-style cursor + ripple** — custom arrow cursor, cyan click ripple, subtle hover scale on buttons and native I-beam over form fields.
 - **Recovery OS live feed** — anonymized operator replies, real avatars, statuses, recovered values and a sparkline that draws itself.
@@ -222,6 +223,8 @@ scripts/
 ```
 
 ## Deployment notes
+
+**Public preview / mirror:** https://canarylumen-droid.github.io/ — hosted on GitHub Pages, independent of the local PC. The canonical SEO URL remains `https://kreateyo.com/` until the real domain is connected.
 
 1. Deploy the Vite build to Vercel, Netlify or Cloudflare Pages. Make sure clean directory URLs are served from the static files (for example `/global/` serves `dist/global/index.html`) and that no catch-all rewrite sends those paths to the SPA shell.
 2. Update `SITE_URL` in `src/lib/site.js`, the canonical URL and `og:image` URLs in `index.html` to the live domain so WhatsApp/LinkedIn fetch the preview from the right host.

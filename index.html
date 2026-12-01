@@ -25,8 +25,7 @@
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM full knowledge" />
     <!-- Search Console: add your google-site-verification meta tag here before verifying the domain. -->
 
-    <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#060608" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#060608" />
 
     <!-- Icons / PWA -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -226,8 +225,9 @@
         try {
           var params = new URLSearchParams(window.location.search);
           var forced = params.get('theme');
-          var t = forced || localStorage.getItem('theme');
-          var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var saved = localStorage.getItem('theme');
+          var t = forced || saved;
+          var dark = t ? t === 'dark' : true;
           if (forced === 'light') dark = false;
           if (dark) document.documentElement.classList.add('dark');
           if (params.get('static') === '1') document.documentElement.classList.add('static-preview');

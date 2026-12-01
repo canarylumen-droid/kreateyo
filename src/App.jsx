@@ -26,13 +26,10 @@ const getInitialTheme = () => {
     if (forced === 'dark' || forced === 'light') return forced
     const saved = localStorage.getItem('theme')
     if (saved === 'dark' || saved === 'light') return saved
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    }
   } catch {
-    return 'light'
+    return 'dark'
   }
-  return 'light'
+  return 'dark'
 }
 
 const getLegalRoute = () => {
