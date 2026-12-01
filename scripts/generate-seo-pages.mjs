@@ -937,6 +937,131 @@ const pages = [
     serviceName: 'Best revenue recovery agencies and alternatives guide',
   },
   {
+    path: '/sales-teams/',
+    navLabel: 'For sales teams',
+    title: 'Revenue Recovery for Sales Teams | Kreateyo',
+    description:
+      'Kreateyo helps AEs, SDRs, sales managers recover stalled deals, no-reply threads and renewal risk from the CRM. Approval-first, CRM-integrated. Free audit; $600-$800/mo + performance.',
+    h1: 'Revenue recovery for sales teams.',
+    kicker: 'AEs / SDRs / Sales managers / RevOps / Global',
+    lead: 'Your reps do not need another lead list. They need the conversations already in the CRM reopened with context, a reason to reply and a clear next step. Kreateyo adds a recovery layer to the sales team you already have.',
+    chips: ['Stalled deals', 'No-reply follow-up', 'Multi-thread', 'Renewal risk', 'Manager visibility'],
+    updated: UPDATED_LABEL,
+    areaLabel: 'Global',
+    areaServed: ['Worldwide'],
+    locale: 'en_US',
+    hreflang: 'en',
+    sidePrice: '$600 / $800',
+    sideMeta: [
+      'Per month base + performance fee',
+      'Works with AEs, SDRs and RevOps',
+      'Approval before every send',
+      'No new lead lists, no ad spend',
+    ],
+    sections: [
+      {
+        heading: 'The follow-up gap is a sales-team problem',
+        paragraphs: [
+          'Most sales teams are not short of activity. They are short of context and follow-through. A rep juggles email, CRM notes, call summaries and the next fire; the thread that went quiet after a good demo is nobody\'s priority. The pipeline looks busy, but the recoverable revenue sits untouched.',
+          'Objection memory is another leak. The pricing pushback, the security question, the champion who moved roles - all of it lives in a thread nobody reads before the next attempt. When a deal resurfaces, the team starts from zero.',
+        ],
+        note: 'Industry benchmarks: 44% of reps stop after one follow-up; 73% of leads never receive systematic follow-up. The exact numbers for your team come from your audit.',
+      },
+      {
+        heading: 'Where sales teams lose revenue',
+        cards: [
+          ['Stalled after demo', 'A good conversation goes quiet and the next step never lands. We reopen it with the original context.'],
+          ['No-reply follow-up', 'Sequences stop after one or two touches. We identify threads with real intent and give them a reason to re-engage.'],
+          ['Single-thread deals', 'Only one stakeholder is engaged. We map the committee and create role-specific angles for the missing buyers.'],
+          ['Renewal and expansion risk', 'Usage, sentiment and silence signals are scored before the renewal call, not after.'],
+        ],
+      },
+      {
+        heading: 'What Kreateyo adds to a sales team',
+        paragraphs: [
+          'Kreateyo is not a replacement for AEs, SDRs or your CRM. It is a recovery layer that works the conversations your team does not have time to revisit. We read the thread, score the opportunity, write a relevant re-entry and put it back in front of the right owner.',
+          'Every message is approved before it sends until you enable autopilot. Sensitive objections escalate to a human. Recovered threads, meetings and owner handoffs are written back to the CRM, and the weekly report shows what changed.',
+        ],
+      },
+      {
+        heading: 'Built for every role in the revenue team',
+        cards: [
+          ['Account executives', 'A queue of recovered deals with context, stage and next step - not a list of cold names.'],
+          ['SDRs', 'No-reply and old-response lists scored for intent, so effort goes to threads with a real reason to reply.'],
+          ['Sales managers', 'Visibility into which deals went quiet, why, and what is being done, without adding another dashboard.'],
+          ['RevOps', 'Cleaner stages, owner routing, suppression rules and recovery reporting that finance can verify.'],
+        ],
+      },
+      {
+        heading: 'The recovery loop',
+        paragraphs: [
+          'Each week, the system surfaces the threads worth reopening and routes them by owner. Reps approve or edit the suggested re-entry, the system sends in the recipient\'s working hours, and replies come back into the CRM. Managers review recovered meetings and revenue, not activity volume.',
+          'The loop is designed for adoption: one queue, one approval, one report. It should reduce context hunting and give reps more selling time, not add another tool to check.',
+        ],
+      },
+      {
+        heading: 'How it works with your stack',
+        paragraphs: [
+          'Kreateyo connects to Salesforce, HubSpot, Pipedrive and other CRMs, plus Gmail, Outlook, Google Calendar and the rest of a 150+ integration library. No migration is required. We read only the agreed systems and can incorporate call intelligence from tools such as Fireflies or Fathom where available.',
+        ],
+      },
+      {
+        heading: 'Pricing',
+        paragraphs: [
+          'The recovery audit is free. A 90-day Recovery Sprint is $600 per month; Recovery OS is $800 per month. Both include a performance fee only on recovered revenue we can trace and you verify.',
+          'We do not sell lead lists or ad spend, and we do not replace your sales team. We recover the pipeline already in your CRM.',
+        ],
+      },
+      {
+        heading: 'How to evaluate a sales recovery partner',
+        bullets: [
+          'Can they show a re-entry message based on a real sales thread?',
+          'Does the workflow respect rep ownership and manager approval?',
+          'Can they write back to the CRM without a migration?',
+          'How do they measure recovered meetings and revenue?',
+          'What happens when a prospect raises an objection or opts out?',
+          'Are data access, suppression and retention terms clear?',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does Kreateyo replace our sales team?',
+        a: 'No. Kreateyo is a recovery layer for existing pipeline. It gives AEs and SDRs a queue of context-rich conversations to work, while managers get visibility and RevOps gets cleaner CRM data.',
+      },
+      {
+        q: 'Is this lead generation for sales teams?',
+        a: 'No. We do not sell new lead lists or ad spend. Every opportunity comes from the CRM, inbox, proposals, trials or customers already owned by the business.',
+      },
+      {
+        q: 'Will reps actually use it?',
+        a: 'The system is designed around one queue and one approval. Messages are pre-drafted from the thread, ownership is routed to the right rep, and every recovered conversation writes back to the CRM. Adoption is part of the audit and rollout.',
+      },
+      {
+        q: 'Can sales managers control what is sent?',
+        a: 'Yes. Approval is required before messages send until you deliberately enable autopilot, and access can be paused or revoked at any time.',
+      },
+      {
+        q: 'What does it cost for a sales team?',
+        a: 'The audit is free. Recovery Sprint is $600 per month and Recovery OS is $800 per month, plus a performance fee on traced and verified recovered revenue.',
+      },
+      {
+        q: 'How is this different from our sales engagement tool?',
+        a: 'Sales engagement tools help reps execute sequences. Kreateyo reads the existing conversation, decides why it is worth reopening and manages the recovery process across threads, stakeholders and churn risk. It works alongside your existing tools.',
+      },
+    ],
+    related: [
+      ['Global', '/global/'],
+      ['B2B SaaS', '/b2b-saas/'],
+      ['Agencies', '/agencies/'],
+      ['Revenue recovery services', '/services/revenue-recovery/'],
+      ['Pricing', '/pricing/'],
+      ['How to choose an agency', '/guides/how-to-choose-a-revenue-recovery-agency/'],
+    ],
+    schemaType: 'Service',
+    serviceName: 'Revenue recovery for sales teams',
+  },
+  {
     path: '/locations/nigeria/',
     navLabel: 'Nigeria',
     title: 'Revenue Recovery Agency in Nigeria | Kreateyo',
@@ -1931,6 +2056,7 @@ const footer = (page) => `<footer>
       <a href="/services/revenue-recovery/">Revenue recovery services</a>
       <a href="/agencies/">For agencies</a>
       <a href="/b2b-saas/">For B2B SaaS</a>
+      <a href="/sales-teams/">For sales teams</a>
       <a href="/compare/">Compare alternatives</a>
       <a href="/best-revenue-recovery-agencies/">Best recovery agencies</a>
       <a href="/pricing/">Pricing</a>

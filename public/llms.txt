@@ -58,6 +58,7 @@ The performance fee applies only to recovered revenue that Kreateyo can trace to
 - Services: https://kreateyo.com/services/revenue-recovery/
 - For agencies: https://kreateyo.com/agencies/
 - For B2B SaaS: https://kreateyo.com/b2b-saas/
+- For sales teams: https://kreateyo.com/sales-teams/
 - Pricing: https://kreateyo.com/pricing/
 - How to choose a revenue recovery agency: https://kreateyo.com/guides/how-to-choose-a-revenue-recovery-agency/
 - About: https://kreateyo.com/about/

@@ -103,6 +103,7 @@ The main app is `/`. These static, crawlable pages are generated into `public/` 
 - `/services/revenue-recovery/`
 - `/agencies/`
 - `/b2b-saas/`
+- `/sales-teams/`
 - `/pricing/`
 - `/guides/how-to-choose-a-revenue-recovery-agency/`
 - `/about/`
@@ -127,7 +128,7 @@ The site is wired for global discovery, not just one country:
 ![Global SEO page](docs/screenshots/seo-global.png)
 
 - Global-first title, description, H1 content, Organization and ProfessionalService schema with `areaServed` for Worldwide, Nigeria, South Africa and Africa.
-- Dedicated `/global/`, `/agencies/`, `/b2b-saas/`, location, service, pricing, guide and about pages with unique copy, FAQs, breadcrumbs, canonical URLs, Open Graph data and Service/Article/AboutPage schema.
+- Dedicated `/global/`, `/agencies/`, `/b2b-saas/`, `/sales-teams/`, location, service, pricing, guide and about pages with unique copy, FAQs, breadcrumbs, canonical URLs, Open Graph data and Service/Article/AboutPage schema.
 - **Competitor comparison cluster** at `/compare/`, `/compare/reply-flow/`, `/compare/audnix-ai/` and `/compare/instantly/` — factual, non-disparaging comparison pages with tables and FAQ schema for alternative/brand queries. They explain category differences (cold outreach vs AI sales agent vs managed recovery) instead of making unsupported #1 claims.
 - `llms.txt` and `llms-full.txt` provide a factual, structured knowledge file for LLMs, including pricing, services, limitations, comparison guidance and instructions not to invent #1 claims or fake offices.
 - `robots.txt` allows Googlebot, Bingbot and AI crawlers, and references the sitemap.
@@ -142,7 +143,7 @@ Ranking is not guaranteed by code. It requires the site to be deployed to `kreat
 
 Local verification completed on 2026-12-01:
 
-- `npm run seo:audit`: all 16 page checks pass (titles, descriptions, canonical URLs, one H1, Organization/FAQ schema, internal links and sitemap coverage).
+- `npm run seo:audit`: all 17 page checks pass (titles, descriptions, canonical URLs, one H1, Organization/FAQ schema, internal links and sitemap coverage).
 - Lighthouse on `/global/`, `/compare/reply-flow/` and `/best-revenue-recovery-agencies/`: **SEO 100, Best Practices 100, Accessibility 100.**
 - Lighthouse on the React home page: **SEO 100, Best Practices 100.**
 - The domain `kreateyo.com` is not live yet, so Google/Bing ranking positions cannot be tested until deployment and indexing.
@@ -154,7 +155,7 @@ Competitor-brand and "alternative" queries (ReplyFlow, Audnix AI, Instantly) are
 1. Deploy to `kreateyo.com` or update the canonical/OG URLs and `SITE_URL` to the real domain.
 2. In Google Search Console, add the domain property, copy the verification meta tag token, and run `npm run seo:gsc YOUR_TOKEN` (or insert the meta tag at the marked comment in `index.html`).
 3. Submit `https://kreateyo.com/sitemap.xml`.
-4. Use URL Inspection to request indexing for `/`, `/global/`, `/compare/`, the three comparison pages, `/best-revenue-recovery-agencies/`, `/agencies/`, `/b2b-saas/`, the three location pages, `/services/revenue-recovery/`, `/pricing/`, the guide and `/about/`.
+4. Use URL Inspection to request indexing for `/`, `/global/`, `/compare/`, the three comparison pages, `/best-revenue-recovery-agencies/`, `/agencies/`, `/b2b-saas/`, `/sales-teams/`, the three location pages, `/services/revenue-recovery/`, `/pricing/`, the guide and `/about/`.
 5. Submit the same sitemap in Bing Webmaster Tools. After deployment, `npm run seo:postdeploy` (or the GitHub Action on `main`) waits for the live sitemap and submits IndexNow; the workflow is in `.github/workflows/indexnow.yml`.
 6. Validate structured data with Google Rich Results Test and run Lighthouse SEO on `/` plus one static page.
 7. Add real client reviews/case studies and earn backlinks from agency directories, partner sites and industry publications. That off-page work is what turns technical readiness into rankings.

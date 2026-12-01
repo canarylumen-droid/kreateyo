@@ -24,6 +24,7 @@ const COLUMNS = [
       { label: 'About Kreateyo', href: '/about/' },
       { label: 'For agencies', href: '/agencies/' },
       { label: 'For B2B SaaS', href: '/b2b-saas/' },
+      { label: 'For sales teams', href: '/sales-teams/' },
       { label: 'Best recovery agencies', href: '/best-revenue-recovery-agencies/' },
       { label: 'How to choose an agency', href: '/guides/how-to-choose-a-revenue-recovery-agency/' },
       { label: 'Compare alternatives', href: '/compare/' },

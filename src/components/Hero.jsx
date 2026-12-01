@@ -185,7 +185,7 @@ export default function Hero() {
                 in front of your closers.
               </p>
               <p className="mt-3 max-w-xl font-mono text-[9px] leading-relaxed tracking-[0.14em] text-ink uppercase">
-                Built for B2B SaaS · agencies · local businesses · founder-led sales · enterprise teams worldwide
+                Built for B2B SaaS · agencies · local businesses · founder-led and sales teams · enterprise worldwide
               </p>
             </Reveal>
 

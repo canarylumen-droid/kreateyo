@@ -47,6 +47,16 @@ const AUDIENCES = [
     stat: 'A 1,000-thread inbox is not a pipeline.',
   },
   {
+    id: 'sales',
+    name: 'Sales teams',
+    tag: 'AEs, SDRs & sales managers',
+    headline: 'Your reps are drowning in context, not leads.',
+    pain: 'Reps juggle the inbox, CRM notes, call summaries and the next fire. The thread that went quiet after a good demo is nobody\'s priority, the objection history is never re-read, and managers can only see the deals that are still moving — not the revenue hiding in silence.',
+    run: ['Stalled-deal queues', 'No-reply recovery', 'Manager pipeline reviews'],
+    intel: ['Thread sentiment', 'Deal silence', 'Owner activity'],
+    stat: '44% of sales reps stop after one follow-up.',
+  },
+  {
     id: 'enterprise',
     name: 'Enterprise',
     tag: 'Enterprise revenue orgs',
@@ -68,8 +78,8 @@ export default function Audiences() {
         <SectionHead
           tag="Built for your pipeline"
           title="One system."
-          stroke="Five kinds of revenue."
-          note="SaaS, agencies, local operators, founder-led teams and enterprise revenue orgs — same recovery OS, different pressure points. We scope the engagement to the pipeline you already own."
+          stroke="Six kinds of revenue."
+          note="SaaS, agencies, local operators, founder-led teams, sales floors and enterprise revenue orgs — same recovery OS, different pressure points. We scope the engagement to the pipeline you already own."
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">

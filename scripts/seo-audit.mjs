@@ -15,6 +15,7 @@ const pages = [
   { file: 'best-revenue-recovery-agencies/index.html', url: `${SITE}/best-revenue-recovery-agencies/`, label: 'Best agencies guide' },
   { file: 'agencies/index.html', url: `${SITE}/agencies/`, label: 'Agencies' },
   { file: 'b2b-saas/index.html', url: `${SITE}/b2b-saas/`, label: 'B2B SaaS' },
+  { file: 'sales-teams/index.html', url: `${SITE}/sales-teams/`, label: 'Sales teams' },
   { file: 'services/revenue-recovery/index.html', url: `${SITE}/services/revenue-recovery/`, label: 'Services' },
   { file: 'pricing/index.html', url: `${SITE}/pricing/`, label: 'Pricing' },
   { file: 'guides/how-to-choose-a-revenue-recovery-agency/index.html', url: `${SITE}/guides/how-to-choose-a-revenue-recovery-agency/`, label: 'Guide' },
