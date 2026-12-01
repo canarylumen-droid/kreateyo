@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Continue"
+﻿$ErrorActionPreference = "Continue"
 Set-Location "C:\Users\Desire\Desktop\Kreateyo"
 $env:GIT_TERMINAL_PROMPT = "0"
 $env:GIT_ASKPASS = ""
@@ -30,7 +30,7 @@ public class CredReadHelper2 {
 $token = [CredReadHelper2]::GetPassword("git:https://github.com")
 if (-not $token) { throw "No stored GitHub credential found." }
 git add .
-git commit -m "Refine testimonial notes and metric" 2>&1 | Out-Null
+git commit -m "Remove local helper from repository" 2>&1 | Out-Null
 $url = "https://x-access-token:$token@github.com/canarylumen-droid/kreateyo.git"
 $output = & git -c credential.helper= push $url main:main 2>&1
 ($output -join "`n") -replace [regex]::Escape($token), "***" | Write-Output
@@ -39,3 +39,4 @@ $remoteHash = (($remoteRef -join "`n") -split "\s+")[0]
 $localHash = git rev-parse main
 Write-Output "synced=$($remoteHash -eq $localHash)"
 git update-ref refs/remotes/origin/main $localHash
+

@@ -25,3 +25,6 @@ dist-ssr
 
 # local GitHub helpers
 scripts/github-*.ps1
+
+# local helper scripts
+scripts/*.ps1
