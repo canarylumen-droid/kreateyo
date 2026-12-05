@@ -96,7 +96,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .custom-cursor-ready *:not(input):not(textarea):not(select) {
+    *:not(input):not(textarea):not(select) {
       cursor: none;
     }
   }
@@ -201,7 +201,7 @@
   transition: opacity 0.6s ease;
 }
 .torch-aura {
-  filter: blur(56px);
+  filter: blur(70px);
   mix-blend-mode: normal;
 }
 .dark .torch-aura,
@@ -210,11 +210,11 @@
   mix-blend-mode: screen;
 }
 .torch-core {
-  filter: blur(20px);
+  filter: blur(28px);
   transition: opacity 0.35s ease;
 }
 .torch-halo {
-  filter: blur(8px);
+  filter: blur(10px);
   transition: opacity 0.35s ease;
 }
 .torch-grid {
@@ -229,7 +229,7 @@
   transition: opacity 0.5s ease;
 }
 
-/* ── Brand hand cursor + click ripple ────────────────────────── */
+/* ── Audnix-style arrow cursor + click ripple ─────────────────── */
 
 #audnix-cursor {
   position: fixed;
@@ -241,14 +241,11 @@
   z-index: 9999;
   opacity: 0;
   will-change: transform;
-  contain: layout style;
   transition: opacity 0.15s ease;
   transform: translate3d(-100px, -100px, 0);
 }
 #audnix-cursor .cursor-glyph {
   display: block;
-  width: 100%;
-  height: 100%;
   transform-origin: 10px 7px;
   transition: transform 0.18s ease;
 }
@@ -257,29 +254,21 @@
 }
 .audnix-ripple {
   position: fixed;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 9999px;
   pointer-events: none;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent) 68%, transparent) 0%,
-    color-mix(in srgb, var(--accent-2) 46%, transparent) 54%,
-    transparent 72%
-  );
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--accent-2) 55%, transparent),
-    0 0 20px color-mix(in srgb, var(--accent) 42%, transparent);
+  background: rgba(34, 211, 238, 0.55);
   transform: translate(-50%, -50%) scale(0);
-  animation: audnix-ripple 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  animation: audnix-ripple 0.45s ease-out forwards;
 }
 @keyframes audnix-ripple {
   0% {
     transform: translate(-50%, -50%) scale(0);
-    opacity: 0.9;
+    opacity: 0.8;
   }
   100% {
-    transform: translate(-50%, -50%) scale(3);
+    transform: translate(-50%, -50%) scale(2.5);
     opacity: 0;
   }
 }
@@ -288,23 +277,6 @@
   .audnix-ripple {
     display: none !important;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  #audnix-cursor,
-  .audnix-ripple {
-    display: none !important;
-  }
-}
-
-[data-torch-lite="true"] .torch-halo,
-[data-torch-lite="true"] .torch-grid {
-  display: none;
-}
-[data-torch-lite="true"] .torch-aura {
-  filter: blur(40px);
-}
-[data-torch-lite="true"] .torch-core {
-  filter: blur(14px);
 }
 
 .static-preview .torch-core,

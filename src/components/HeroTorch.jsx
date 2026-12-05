@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { isLowPowerDevice } from '../lib/device'
 
 /**
- * Torch light for the hero. Coordinates are cached and painted once per
- * animation frame; no layout reads on pointermove. Low-power devices get a
- * lighter version with the halo and grid glow disabled.
+ * Torch light for the hero: a soft aura that follows with a little trail,
+ * a tight core that tracks the pointer exactly, and a brighter grid patch
+ * revealed under the pointer. GPU transforms only for the orbs; the grid
+ * mask uses two CSS variables.
  */
 export default function HeroTorch({ hostRef }) {
   const auraRef = useRef(null)
@@ -17,66 +17,15 @@ export default function HeroTorch({ hostRef }) {
     if (!host) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    let lite = isLowPowerDevice()
-    if (lite) host.dataset.torchLite = 'true'
-
-    let rect = host.getBoundingClientRect()
-    const target = {
-      x: rect.width * 0.42,
-      y: Math.min(rect.height * 0.38, 460),
-    }
+    const hostRect = host.getBoundingClientRect()
+    const target = { x: hostRect.width * 0.42, y: Math.min(hostRect.height * 0.38, 460) }
     const smooth = { ...target }
-    let raf = 0
-    let scrollRaf = 0
-    let slowFrames = 0
-    let lastFrame = 0
+    let raf
 
-    const apply = () => {
-      if (coreRef.current) {
-        coreRef.current.style.transform = `translate3d(${target.x - 160}px, ${target.y - 160}px, 0)`
-      }
-      if (!lite) {
-        if (haloRef.current) {
-          haloRef.current.style.transform = `translate3d(${smooth.x - 200}px, ${smooth.y - 200}px, 0)`
-        }
-        if (gridRef.current) {
-          gridRef.current.style.setProperty('--tx', `${target.x}px`)
-          gridRef.current.style.setProperty('--ty', `${target.y}px`)
-        }
-      }
-      if (auraRef.current) {
-        auraRef.current.style.transform = `translate3d(${smooth.x - 420}px, ${smooth.y - 420}px, 0)`
-      }
-    }
-
-    const render = (now) => {
-      raf = 0
-      if (!lite && lastFrame) {
-        if (now - lastFrame > 30) slowFrames += 1
-        else slowFrames = Math.max(0, slowFrames - 1)
-        if (slowFrames >= 6) {
-          lite = true
-          host.dataset.torchLite = 'true'
-          if (haloRef.current) haloRef.current.style.opacity = '0'
-          if (gridRef.current) gridRef.current.style.opacity = '0'
-        }
-      }
-      lastFrame = now
-      smooth.x += (target.x - smooth.x) * 0.24
-      smooth.y += (target.y - smooth.y) * 0.24
-      apply()
-      if (Math.abs(target.x - smooth.x) > 0.15 || Math.abs(target.y - smooth.y) > 0.15) {
-        raf = requestAnimationFrame(render)
-      }
-    }
-
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(render)
-    }
+    const layers = [auraRef, coreRef, haloRef, gridRef]
 
     const show = () => {
-      if (auraRef.current) auraRef.current.style.opacity = '1'
-      for (const ref of [coreRef, haloRef, gridRef]) {
+      for (const ref of layers) {
         if (ref.current) ref.current.style.opacity = '1'
       }
     }
@@ -86,68 +35,52 @@ export default function HeroTorch({ hostRef }) {
       for (const ref of [coreRef, haloRef, gridRef]) {
         if (ref.current) ref.current.style.opacity = '0'
       }
-      if (raf) {
-        cancelAnimationFrame(raf)
-        raf = 0
+    }
+
+    const place = (x, y) => {
+      if (coreRef.current) {
+        coreRef.current.style.transform = `translate3d(${x - 160}px, ${y - 160}px, 0)`
       }
-      lastFrame = 0
-      slowFrames = 0
+      if (haloRef.current) {
+        haloRef.current.style.transform = `translate3d(${x - 200}px, ${y - 200}px, 0)`
+      }
+      if (gridRef.current) {
+        gridRef.current.style.setProperty('--tx', `${x}px`)
+        gridRef.current.style.setProperty('--ty', `${y}px`)
+      }
     }
 
     const onPointerMove = (event) => {
+      const rect = host.getBoundingClientRect()
       target.x = event.clientX - rect.left
       target.y = event.clientY - rect.top
-      // Keep the core and grid attached to the pointer even if rAF is throttled.
-      if (coreRef.current) {
-        coreRef.current.style.transform = `translate3d(${target.x - 160}px, ${target.y - 160}px, 0)`
-      }
-      if (!lite && gridRef.current) {
-        gridRef.current.style.setProperty('--tx', `${target.x}px`)
-        gridRef.current.style.setProperty('--ty', `${target.y}px`)
-      }
+      place(target.x, target.y)
       show()
-      schedule()
-    }
-
-    const onPointerEnter = () => {
-      rect = host.getBoundingClientRect()
-      show()
-      schedule()
     }
 
     const onPointerLeave = () => {
       idle()
     }
 
-    const updateRect = () => {
-      rect = host.getBoundingClientRect()
+    const loop = () => {
+      smooth.x += (target.x - smooth.x) * 0.34
+      smooth.y += (target.y - smooth.y) * 0.34
+      if (auraRef.current) {
+        auraRef.current.style.transform = `translate3d(${smooth.x - 420}px, ${smooth.y - 420}px, 0)`
+      }
+      raf = requestAnimationFrame(loop)
     }
 
-    const onScroll = () => {
-      if (scrollRaf) return
-      scrollRaf = requestAnimationFrame(() => {
-        scrollRaf = 0
-        updateRect()
-      })
-    }
-
-    apply()
+    place(target.x, target.y)
     idle()
-    host.addEventListener('pointermove', onPointerMove, { passive: true })
-    host.addEventListener('pointerenter', onPointerEnter, { passive: true })
-    host.addEventListener('pointerleave', onPointerLeave)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', updateRect)
+    raf = requestAnimationFrame(loop)
 
+    host.addEventListener('pointermove', onPointerMove, { passive: true })
+    host.addEventListener('pointerleave', onPointerLeave)
     return () => {
-      if (raf) cancelAnimationFrame(raf)
-      if (scrollRaf) cancelAnimationFrame(scrollRaf)
       host.removeEventListener('pointermove', onPointerMove)
-      host.removeEventListener('pointerenter', onPointerEnter)
       host.removeEventListener('pointerleave', onPointerLeave)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', updateRect)
-      delete host.dataset.torchLite
+      cancelAnimationFrame(raf)
     }
   }, [hostRef])
 

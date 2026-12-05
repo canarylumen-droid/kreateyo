@@ -1,60 +1,47 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Brand hand cursor + click ripple.
+ * MacBook-style hand cursor + cyan click ripple.
  * Desktop/fine-pointer only. Text fields fall back to the native I-beam.
- * The position is written in a single requestAnimationFrame, and hover
- * changes are only applied when the hovered element changes.
+ * Hover state is only recalculated when the hovered element changes.
  */
 export default function CustomCursor() {
   const cursorRef = useRef(null)
   const layerRef = useRef(null)
 
   useEffect(() => {
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (!fine.matches || reduce.matches) return undefined
-
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined
     const cursor = cursorRef.current
     const layer = layerRef.current
     if (!cursor || !layer) return undefined
 
-    const root = document.documentElement
-    root.classList.add('custom-cursor-ready')
-
-    let targetX = -100
-    let targetY = -100
+    let x = -100
+    let y = -100
     let lastTarget = null
     let active = false
 
-    const updateHover = (target) => {
+    const onMove = (event) => {
+      x = event.clientX
+      y = event.clientY
+      cursor.style.transform = `translate3d(${x - 10}px, ${y - 7}px, 0)`
+      const target = event.target instanceof Element ? event.target : null
       if (target === lastTarget) return
       lastTarget = target
-      const editable = target?.closest('input, textarea, select')
+      const editable = target ? target.closest('input, textarea, select') : null
       cursor.style.opacity = editable ? '0' : '1'
-      const nextActive = Boolean(target?.closest('a, button, [role="button"], [data-cursor-active]'))
+      const nextActive = Boolean(target?.closest('a, button, [role="button"]'))
       if (nextActive !== active) {
         active = nextActive
         cursor.dataset.active = active ? 'true' : 'false'
       }
     }
 
-    const onMove = (event) => {
-      targetX = event.clientX
-      targetY = event.clientY
-      // Direct transform keeps the cursor attached to the pointer even when
-      // the compositor throttles requestAnimationFrame in a background tab.
-      cursor.style.transform = `translate3d(${targetX - 10}px, ${targetY - 7}px, 0)`
-      updateHover(event.target instanceof Element ? event.target : null)
-    }
-
-    const onDown = (event) => {
-      if (event.button !== 0) return
+    const onDown = () => {
       while (layer.childElementCount >= 5) layer.firstElementChild?.remove()
       const ripple = document.createElement('span')
       ripple.className = 'audnix-ripple'
-      ripple.style.left = `${event.clientX}px`
-      ripple.style.top = `${event.clientY}px`
+      ripple.style.left = `${x}px`
+      ripple.style.top = `${y}px`
       layer.appendChild(ripple)
       ripple.addEventListener('animationend', () => ripple.remove(), { once: true })
     }
@@ -66,15 +53,14 @@ export default function CustomCursor() {
       cursor.style.opacity = '1'
     }
 
-    window.addEventListener('pointermove', onMove, { passive: true })
-    window.addEventListener('pointerdown', onDown, { passive: true })
+    window.addEventListener('mousemove', onMove, { passive: true })
+    window.addEventListener('mousedown', onDown, { passive: true })
     document.addEventListener('mouseleave', hide)
     document.addEventListener('mouseenter', show)
 
     return () => {
-      root.classList.remove('custom-cursor-ready')
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mousedown', onDown)
       document.removeEventListener('mouseleave', hide)
       document.removeEventListener('mouseenter', show)
     }

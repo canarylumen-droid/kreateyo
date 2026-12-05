@@ -9,8 +9,8 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 ## What's inside
 
 - **Automatic day/night theme** — a fresh visit starts light during the day and dark at night, based on the IP timezone (device timezone fallback). Day is 07:00–18:59 in that timezone; outside it starts dark. The manual toggle persists across the landing page, legal pages and every static SEO page. The light theme uses one warm cream surface system (no near-white cards) across the hero, console and forms.
-- **Hero with torch light** — pointer-following spotlight, aura, lens halo and a brighter grid patch under the cursor. Position is cached, painted once per animation frame, and a lighter mode disables the halo/grid on low-power devices.
-- **Brand hand cursor + ripple** — the supplied pointing-hand SVG, a purple/cyan click ripple, subtle hover scale on buttons and native I-beam over form fields. One rAF write per frame; no layout reads on pointermove.
+- **Hero with torch light** — pointer-following spotlight, aura, lens halo and a brighter grid patch under the cursor. Responsive across desktop and mobile, with the Recovery OS feed positioned high on mobile.
+- **MacBook-style hand cursor + ripple** — the supplied pointing-hand SVG, a cyan click ripple, subtle hover scale on buttons and native I-beam over form fields. The hero torch is kept in its original form.
 - **Replay on scroll** — headings, cards, counters and story visuals animate in again when scrolled back into view, not just on the first page load.
 - **Recovery OS live feed** — anonymized operator replies, real avatars, statuses, recovered values and a sparkline that draws itself.
 - **Audience coverage** — B2B SaaS, agencies, local/multi-location operators, founder-led teams and enterprise revenue orgs, each with pain, what we run, and the intelligence we read.
