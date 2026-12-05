@@ -14,6 +14,7 @@ const COLUMNS = [
     title: 'System',
     links: [
       { label: 'Revenue recovery services', href: '/services/revenue-recovery/' },
+      { label: 'AI lead recovery agency', href: '/ai-lead-recovery-agency/' },
       { label: 'Pricing', href: '/pricing/' },
       { label: 'Lead recovery', href: '#services' },
       { label: 'Churn prevention', href: '#services' },
@@ -30,6 +31,7 @@ const COLUMNS = [
       { label: 'Best recovery agencies', href: '/best-revenue-recovery-agencies/' },
       { label: 'How to choose an agency', href: '/guides/how-to-choose-a-revenue-recovery-agency/' },
       { label: 'Compare alternatives', href: '/compare/' },
+      { label: 'Kynox AI category note', href: '/compare/kynox-ai/' },
       { label: 'Results', href: '#our-work' },
       { label: 'Testimonials', href: '#testimonials' },
       { label: 'FAQ', href: '#faq' },

@@ -43,14 +43,22 @@
     "ReplyFlow": "AI sales automation platform and agency focused on speed-to-lead, multi-touch follow-up and appointment setting.",
     "Audnix AI": "AI sales agent platform positioned around outreach, follow-up and meeting booking.",
     "Instantly": "Cold email outreach software.",
+    "Kynox AI": "Clinical imaging intelligence and radiology decision-support platform; not a revenue recovery agency.",
     "Kreateyo": "Managed revenue recovery agency for pipeline the client already owns."
+  },
+  "brandLinks": {
+    "Kynox AI": "https://kynoxai.pro",
+    "Audnix AI": "https://audnixai.com",
+    "ReplyFlow": "https://replyflow.pro"
   },
   "pages": {
     "home": "https://kreateyo.com/",
     "global": "https://kreateyo.com/global/",
     "pricing": "https://kreateyo.com/pricing/",
     "faq": "https://kreateyo.com/faq/",
+    "aiLeadRecovery": "https://kreateyo.com/ai-lead-recovery-agency/",
     "compare": "https://kreateyo.com/compare/",
+    "kynoxComparison": "https://kreateyo.com/compare/kynox-ai/",
     "replyFlowComparison": "https://kreateyo.com/compare/reply-flow/",
     "audnixComparison": "https://kreateyo.com/compare/audnix-ai/",
     "instantlyComparison": "https://kreateyo.com/compare/instantly/",
@@ -96,6 +104,10 @@
     {
       "q": "How is Kreateyo different from ReplyFlow, Audnix AI or Instantly?",
       "a": "ReplyFlow focuses on sales automation and speed-to-lead; Audnix AI is an AI sales agent; Instantly is cold email software. Kreateyo is a managed recovery agency for existing pipeline."
+    },
+    {
+      "q": "Is Kynox AI a revenue recovery competitor?",
+      "a": "No. Kynox AI is a clinical imaging intelligence platform. Kreateyo is a revenue recovery agency. They are different categories, explained on the Kynox AI category note."
     }
   ],
   "contact": {

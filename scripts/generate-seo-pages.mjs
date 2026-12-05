@@ -200,6 +200,98 @@ const pages = [
     serviceName: 'Global revenue recovery for B2B teams',
   },
   {
+    path: '/compare/kynox-ai/',
+    navLabel: 'Kynox AI',
+    title: 'Kynox AI vs Kreateyo: Clinical Imaging vs Revenue Recovery',
+    description:
+      'Kynox AI is a clinical imaging platform. Kreateyo is a revenue recovery agency. Different categories, explained honestly.',
+    h1: 'Kynox AI vs Kreateyo.',
+    kicker: 'Independent category note / Clinical AI / Revenue recovery',
+    lead: 'Kynox AI and Kreateyo are not competitors. Kynox AI works on clinical imaging and radiology decision support; Kreateyo recovers revenue from existing B2B pipeline. This page explains the difference so buyers do not confuse the categories.',
+    chips: ['Different categories', 'Clinical imaging', 'Revenue recovery', 'No affiliation claim'],
+    updated: UPDATED_LABEL,
+    areaLabel: 'Global',
+    areaServed: ['Worldwide'],
+    locale: 'en_US',
+    hreflang: 'en',
+    sidePrice: 'Different categories',
+    sideMeta: [
+      'Kynox AI: clinical imaging',
+      'Kreateyo: revenue recovery',
+      'Not direct alternatives',
+      'Evaluate separately',
+    ],
+    sections: [
+      {
+        heading: 'What Kynox AI does',
+        paragraphs: [
+          'Kynox AI (Synhedrion) publicly describes itself as a clinical imaging intelligence and radiology decision-support platform. Its site references DICOM, CT, MRI and X-ray studies, structured advisory findings, confidence scores, heatmaps and an auditable report.',
+          'Its public positioning says research-use only and clinician review required. Those are clinical and regulatory claims that belong to Kynox AI; verify them directly with Kynox before relying on them.',
+        ],
+      },
+      {
+        heading: 'What Kreateyo does',
+        paragraphs: [
+          'Kreateyo is a revenue recovery agency for B2B teams. It reads the conversations, proposals, trials and customer records already in a client\'s CRM, inbox and billing systems, scores what is recoverable, and runs approval-first re-engagement.',
+          'It is not a clinical tool, a medical device, a diagnostic system or a lead list. It does not sell new leads, ad spend or software seats.',
+        ],
+      },
+      {
+        heading: 'Why they are not alternatives',
+        paragraphs: [
+          'A buyer looking for radiology decision support should evaluate Kynox AI and other clinical imaging vendors. A buyer looking to recover dormant pipeline should evaluate Kreateyo and other revenue recovery providers. The jobs, data, regulations and success metrics are different.',
+          'If a healthcare organisation needs both, which is possible, the two evaluations should be separate. Do not use a revenue recovery page as clinical evidence, and do not use a clinical AI page as proof of revenue recovery.',
+        ],
+      },
+      {
+        heading: 'How to evaluate each category',
+        bullets: [
+          'Clinical imaging: regulatory status, clinical evidence, DICOM compatibility, clinician review workflow, data security and deployment model.',
+          'Revenue recovery: thread evidence, approval controls, CRM write-back, revenue attribution, data access and performance terms.',
+          'Ask each vendor for evidence in its own category, not a comparison across unrelated jobs.',
+          'Verify current features, claims and terms directly with each company.',
+        ],
+      },
+      {
+        heading: 'Independent note',
+        paragraphs: [
+          'This page is an independent category explainer. Kynox AI and Kreateyo are separate organisations. Product names and trademarks belong to their owners. It is not an endorsement of Kynox AI\'s clinical claims, and it is not a claim that Kynox AI endorses Kreateyo.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Kynox AI a revenue recovery agency?',
+        a: 'No. Kynox AI publicly positions itself as a clinical imaging intelligence and radiology decision-support platform. Revenue recovery is a different category.',
+      },
+      {
+        q: 'Is Kreateyo a medical imaging company?',
+        a: 'No. Kreateyo is a B2B revenue recovery agency. It does not provide radiology, diagnostic or clinical decision support.',
+      },
+      {
+        q: 'Are Kynox AI and Kreateyo competitors?',
+        a: 'No. They operate in different categories. This page exists to prevent buyers from confusing a clinical imaging platform with a revenue recovery service.',
+      },
+      {
+        q: 'Can a healthcare organisation use both?',
+        a: 'Potentially, for different jobs. Evaluate the clinical imaging decision on clinical evidence and regulatory fit; evaluate revenue recovery on pipeline evidence, approvals, CRM write-back and measured recovery. Keep the two evaluations separate.',
+      },
+      {
+        q: 'Where can I learn about Kynox AI?',
+        a: 'Visit https://kynoxai.pro for Kynox AI\'s current product information and claims. Verify all clinical and regulatory statements with Kynox directly.',
+      },
+    ],
+    related: [
+      ['Compare hub', '/compare/'],
+      ['AI lead recovery agency', '/ai-lead-recovery-agency/'],
+      ['Audnix AI comparison', '/compare/audnix-ai/'],
+      ['ReplyFlow comparison', '/compare/reply-flow/'],
+      ['About Kreateyo', '/about/'],
+    ],
+    schemaType: 'Article',
+    serviceName: 'Kynox AI category comparison',
+  },
+  {
     path: '/compare/reply-flow/',
     navLabel: 'Kreateyo vs ReplyFlow',
     title: 'Kreateyo vs ReplyFlow (2026): Recovery Agency vs Sales Automation',
@@ -549,7 +641,7 @@ const pages = [
     h1: 'Compare revenue recovery options.',
     kicker: 'Buyer comparisons / ReplyFlow / Audnix AI / Instantly',
     lead: 'Searching for a ReplyFlow alternative, an Audnix AI alternative or an Instantly alternative for B2B sales? Start with the job you need done. Cold outreach, AI sales automation and managed revenue recovery are different categories, and the right choice depends on whether your bottleneck is new demand or unfinished existing pipeline.',
-    chips: ['ReplyFlow', 'Audnix AI', 'Instantly', 'Managed recovery', 'Buyer guide'],
+    chips: ['ReplyFlow', 'Audnix AI', 'Instantly', 'Kynox AI note', 'Managed recovery'],
     updated: UPDATED_LABEL,
     areaLabel: 'Global',
     areaServed: ['Worldwide'],
@@ -562,7 +654,8 @@ const pages = [
         heading: 'Three categories, three different jobs',
         paragraphs: [
           'Cold outreach platforms such as Instantly create first contact with new prospects. AI sales agents such as Audnix AI automate more of the outreach, follow-up and booking workflow. AI sales automation agencies such as ReplyFlow package speed-to-lead and multi-touch follow-up as a done-for-you service. Kreateyo is a revenue recovery agency focused on conversations that already exist.',
-          'None of these is universally "best". The right choice depends on whether you need new demand, faster response, more automated follow-up, or a managed process for dormant pipeline and churn risk.',
+          'Kynox AI is not a revenue recovery competitor; it is a clinical imaging intelligence platform. It is included as a category note so buyers do not confuse clinical AI with sales or revenue recovery.',
+          'None of these is universally "best". The right choice depends on whether you need new demand, faster response, more automated follow-up, clinical imaging, or a managed process for dormant pipeline and churn risk.',
         ],
       },
       {
@@ -571,6 +664,7 @@ const pages = [
           ['Kreateyo vs ReplyFlow', 'ReplyFlow is an AI sales automation platform and agency. Kreateyo is a managed recovery agency. Compare speed-to-lead and follow-up with backlog recovery.'],
           ['Kreateyo vs Audnix AI', 'Audnix AI is an AI sales agent platform. Kreateyo is a done-with-you recovery service. Compare software-led outreach with managed existing-pipeline recovery.'],
           ['Instantly vs Kreateyo', 'Instantly is cold email outreach software. Kreateyo is recovery of existing pipeline. Compare new outbound with the backlog you already own.'],
+          ['Kynox AI vs Kreateyo', 'Kynox AI is a clinical imaging platform. Kreateyo is revenue recovery. Different categories, explained so buyers do not confuse them.'],
         ],
       },
       {
@@ -593,7 +687,7 @@ const pages = [
       {
         heading: 'Independent comparison note',
         paragraphs: [
-          'These pages are independent buyer comparisons. Kreateyo is not affiliated with ReplyFlow, Audnix AI or Instantly. Product names and trademarks belong to their owners. Features and pricing change; verify current terms with each vendor.',
+          'These pages are independent buyer comparisons. Kreateyo is not affiliated with ReplyFlow, Audnix AI or Instantly. Kynox AI is a separate clinical imaging company, included only for category clarity. Product names and trademarks belong to their owners. Features and pricing change; verify current terms with each vendor.',
         ],
       },
     ],
@@ -614,12 +708,18 @@ const pages = [
         q: 'Does Kreateyo replace cold outreach?',
         a: 'No. Kreateyo recovers existing pipeline. If you need new demand, use cold outreach or demand generation alongside recovery.',
       },
+      {
+        q: 'Is Kynox AI a revenue recovery competitor?',
+        a: 'No. Kynox AI is a clinical imaging intelligence platform. Kreateyo is a revenue recovery agency. They are different categories; see the Kynox AI category note for the distinction.',
+      },
     ],
     related: [
       ['Global', '/global/'],
       ['Kreateyo vs ReplyFlow', '/compare/reply-flow/'],
       ['Kreateyo vs Audnix AI', '/compare/audnix-ai/'],
       ['Instantly vs Kreateyo', '/compare/instantly/'],
+      ['Kynox AI category note', '/compare/kynox-ai/'],
+      ['AI lead recovery agency', '/ai-lead-recovery-agency/'],
       ['How to choose an agency', '/guides/how-to-choose-a-revenue-recovery-agency/'],
     ],
     schemaType: 'Article',
@@ -1415,6 +1515,152 @@ const pages = [
     serviceName: 'Revenue recovery for teams across Africa',
   },
   {
+    path: '/ai-lead-recovery-agency/',
+    navLabel: 'AI lead recovery',
+    title: 'AI Lead Recovery Agency | Recover Existing Pipeline | Kreateyo',
+    description:
+      'Kreateyo is an AI lead recovery agency for B2B teams. Recover dormant leads, no-reply threads and stalled proposals already in the CRM. Free audit; $600-$800/mo + performance.',
+    h1: 'AI lead recovery agency.',
+    kicker: 'AI-assisted recovery / Existing pipeline / Human approval',
+    lead: 'AI lead recovery is not another lead list. It is a system that reads the conversations and records already in your CRM, finds the opportunities worth reopening, and puts a relevant next step in front of the right owner.',
+    chips: ['Existing pipeline only', 'AI-assisted', 'Human approval', 'CRM write-back', 'Global delivery'],
+    updated: UPDATED_LABEL,
+    areaLabel: 'Global',
+    areaServed: ['Worldwide', 'Nigeria', 'South Africa', 'Africa'],
+    locale: 'en_US',
+    hreflang: 'en',
+    sidePrice: '$600 / $800',
+    sideMeta: [
+      'Free recovery audit',
+      'Recovery Sprint: $600/mo',
+      'Recovery OS: $800/mo',
+      '+ performance on traced revenue',
+    ],
+    sections: [
+      {
+        heading: 'What AI lead recovery means',
+        paragraphs: [
+          'AI lead recovery is the use of AI to read the pipeline a company already owns and find the conversations that are worth reopening. The input is not a bought list. It is the CRM, inbox, calendar, proposals, trials, support history and billing records the business has already paid to create.',
+          'Kreateyo scores those records for intent, timing and risk, drafts a context-aware reason to reply, and routes the conversation back to the right owner. A human approves the message until the client deliberately enables autopilot.',
+        ],
+      },
+      {
+        heading: 'AI lead recovery is not lead generation',
+        paragraphs: [
+          'Lead generation creates new strangers: bought lists, cold outbound, ads or purchased intent. AI lead recovery works on people who already know the business: a trial that went quiet, a proposal that stalled, a customer who paused, a champion who changed roles.',
+          'That difference matters commercially. Recovery has no new media spend, no list rental and no cold-start problem. It uses the context and relationship that already exist.',
+        ],
+        bullets: [
+          'Not a lead list or list broker',
+          'Not ad spend or media buying',
+          'Not a self-serve software seat',
+          'Not cold outbound to strangers',
+          'Existing CRM, inbox and customer records only',
+        ],
+      },
+      {
+        heading: 'AI lead recovery vs an AI SDR',
+        paragraphs: [
+          'An AI SDR usually focuses on new outbound: finding prospects, writing sequences, following up and booking meetings. An AI lead recovery system focuses on unfinished conversations inside the client\'s own systems, including old threads that a normal sequence would never read.',
+          'The two categories can coexist. Use outbound for new demand and recovery for the pipeline that already exists. Keep ownership and suppression rules clear so the same person is not contacted by both systems.',
+        ],
+      },
+      {
+        heading: 'The recovery loop',
+        bullets: [
+          'Audit: read up to 25,000 records, score intent and churn risk, write three re-entry samples and estimate recoverable revenue.',
+          'Prioritise: rank threads by value, recency, stakeholder context and risk; route by owner.',
+          'Draft: write a specific re-entry from the actual thread, not a generic template.',
+          'Approve: the client approves or edits until autopilot is deliberately enabled; objections escalate to a human.',
+          'Send and write back: schedule in the recipient\'s working hours and update the CRM with stage, owner and next step.',
+          'Report: weekly recovered meetings, threads and revenue, with a ledger the client verifies before any performance fee.',
+        ],
+      },
+      {
+        heading: 'Four recovery engines',
+        cards: [
+          ['Lead recovery', 'Dormant and no-reply threads are scored and reopened with context.'],
+          ['Customer reactivation', 'Churned or paused accounts are diagnosed and approached with a relevant reason to return.'],
+          ['Committee intelligence', 'Missing stakeholders, blockers and champions are mapped for multi-thread deals.'],
+          ['Churn radar', 'Usage, support, billing and silence signals flag renewal risk before the renewal call.'],
+        ],
+      },
+      {
+        heading: 'Human control and data',
+        paragraphs: [
+          'Approval is the default. Every message waits for a human until the client enables autopilot, and access can be paused or revoked at any time. Sensitive objections, opt-outs and policy exceptions escalate to a person.',
+          'Access uses OAuth or scoped API keys, least privilege and read-only access until writes are approved. A DPA is available on request. Kreateyo does not train public models on client conversations.',
+        ],
+      },
+      {
+        heading: 'Pricing',
+        paragraphs: [
+          'The recovery audit is free. A 90-day Recovery Sprint is $600 per month; Recovery OS is $800 per month. Both carry a performance fee only on recovered revenue Kreateyo can trace and the client verifies.',
+          'There are no new lead lists, seat licenses or ad-spend markups. If the audit finds nothing worth recovering, we say so and you owe nothing.',
+        ],
+      },
+      {
+        heading: 'How to evaluate an AI lead recovery agency',
+        bullets: [
+          'Ask for a re-entry message written from a real thread, not a generic sample.',
+          'Check whether the system can read email, CRM, proposals and billing, not just one inbox.',
+          'Confirm approval controls, suppression rules and human escalation.',
+          'Ask how recovered meetings, stages and revenue are attributed and verified.',
+          'Review data access, retention, subprocessors and DPA terms.',
+          'Test the free audit before committing to a retainer.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is an AI lead recovery agency?',
+        a: 'An AI lead recovery agency uses AI to read the pipeline a company already owns, find dormant or stalled opportunities, draft context-aware re-entry and route the conversation back to the right owner. It is not a lead generation or list-buying service.',
+      },
+      {
+        q: 'Is this lead generation?',
+        a: 'No. Kreateyo does not sell new leads or run cold outbound lists. Every opportunity comes from the CRM, inbox, proposals, trials, customers and billing records the client already owns.',
+      },
+      {
+        q: 'How is this different from an AI SDR?',
+        a: 'An AI SDR usually focuses on new outbound and sequences. Kreateyo focuses on unfinished conversations already inside the client\'s systems, including old threads a normal sequence would never read. The two can coexist with clear ownership and suppression rules.',
+      },
+      {
+        q: 'Does AI send messages without approval?',
+        a: 'No by default. Every send waits for human approval until the client deliberately enables autopilot. Access and autopilot can be stopped at any time, and sensitive objections escalate to a human.',
+      },
+      {
+        q: 'What data does Kreateyo read?',
+        a: 'Only the agreed systems: CRM, email, calendar, proposals, trials and billing records. Access uses OAuth or scoped API keys, is least-privilege, read-only until writes are approved, and is revocable.',
+      },
+      {
+        q: 'How fast are results?',
+        a: 'Access and playbook approval usually take 48-72 hours. First recovered replies typically land in week one. A Recovery Sprint runs for 90 days with weekly reporting.',
+      },
+      {
+        q: 'How much does it cost?',
+        a: 'The audit is free. Recovery Sprint is $600 per month and Recovery OS is $800 per month, plus a performance fee only on recovered revenue we can trace and you verify.',
+      },
+      {
+        q: 'Do you work globally?',
+        a: 'Yes. Kreateyo is remote-first and works with teams across the Americas, EMEA, Africa and APAC, scheduling messages in the recipient\'s working hours.',
+      },
+      {
+        q: 'How do I start?',
+        a: 'Book a discovery call at https://calendly.com/kreateyo or email team@kreateyo.com. We will confirm fit, scope the free audit and show you what is recoverable before you commit to a retainer.',
+      },
+    ],
+    related: [
+      ['Global', '/global/'],
+      ['Revenue recovery services', '/services/revenue-recovery/'],
+      ['For sales teams', '/sales-teams/'],
+      ['Compare alternatives', '/compare/'],
+      ['Pricing', '/pricing/'],
+      ['FAQ', '/faq/'],
+    ],
+    schemaType: 'Service',
+    serviceName: 'AI lead recovery agency',
+  },
+  {
     path: '/services/revenue-recovery/',
     navLabel: 'Revenue recovery services',
     title: 'Revenue Recovery & Lead Reactivation Services | Kreateyo',
@@ -1517,6 +1763,7 @@ const pages = [
       },
     ],
     related: [
+      ['AI lead recovery agency', '/ai-lead-recovery-agency/'],
       ['Nigeria', '/locations/nigeria/'],
       ['South Africa', '/locations/south-africa/'],
       ['How to choose an agency', '/guides/how-to-choose-a-revenue-recovery-agency/'],
@@ -2177,10 +2424,12 @@ const footer = (page) => `<footer>
     <div class="foot-col">
       <h4>Explore</h4>
       <a href="/services/revenue-recovery/">Revenue recovery services</a>
+      <a href="/ai-lead-recovery-agency/">AI lead recovery agency</a>
       <a href="/agencies/">For agencies</a>
       <a href="/b2b-saas/">For B2B SaaS</a>
       <a href="/sales-teams/">For sales teams</a>
       <a href="/compare/">Compare alternatives</a>
+      <a href="/compare/kynox-ai/">Kynox AI category note</a>
       <a href="/best-revenue-recovery-agencies/">Best recovery agencies</a>
       <a href="/pricing/">Pricing</a>
       <a href="/faq/">FAQ</a>

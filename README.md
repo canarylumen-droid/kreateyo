@@ -18,6 +18,7 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 - **Intelligence layer** — business dossier, conversation mining, buying-committee mapping, signal scoring, enrichment and CRM hygiene.
 - **Editable offer ladder** — free Recovery Audit, Recovery Sprint ($600/mo + performance), Recovery OS ($800/mo + performance) and a custom embedded pod for agencies.
 - **Real integrations** — 136 real provider logos in marquees, six filterable categories, and a read/write wiring diagram.
+- **Real brand lockups** — Kynox AI, Audnix AI and ReplyFlow link to their official sites (`kynoxai.pro`, `audnixai.com`, `replyflow.pro`).
 - **Proof** — recovery case cards with animated charts, radar and thread visuals; operator notes with portraits; a screenshot-style recovered reply and a verified-results panel.
 - **Lead storage** — contact and waitlist submissions are written as structured rows to Neon PostgreSQL through a Vercel function (or the Railway Node adapter), with a CSV export and a local backup script. FormSubmit, Web3Forms and a pre-filled email draft remain as fallbacks when the API is unavailable.
 - **Protocol, FAQ, CTA and contact** — approval-first workflow, performance fee mechanics, editorial FAQ, working contact form with a pre-filled audit email fallback.
@@ -96,10 +97,12 @@ The main app is `/`. These static, crawlable pages are generated into `public/` 
 
 - `/global/` — global revenue recovery agency
 - `/compare/` — comparison hub
+- `/compare/kynox-ai/` — Kynox AI category note (clinical imaging vs recovery)
 - `/compare/reply-flow/`
 - `/compare/audnix-ai/`
 - `/compare/instantly/`
 - `/best-revenue-recovery-agencies/`
+- `/ai-lead-recovery-agency/`
 - `/locations/nigeria/`
 - `/locations/south-africa/`
 - `/locations/africa/`
@@ -133,7 +136,7 @@ The site is wired for global discovery, not just one country:
 
 - Global-first title, description, H1 content, Organization and ProfessionalService schema with `areaServed` for Worldwide, Nigeria, South Africa and Africa.
 - Dedicated `/global/`, `/agencies/`, `/b2b-saas/`, `/sales-teams/`, location, service, pricing, FAQ, guide and about pages with unique copy, FAQs, breadcrumbs, canonical URLs, Open Graph data and Service/Article/AboutPage schema.
-- **Competitor comparison cluster** at `/compare/`, `/compare/reply-flow/`, `/compare/audnix-ai/` and `/compare/instantly/` — factual, non-disparaging comparison pages with tables and FAQ schema for alternative/brand queries. They explain category differences (cold outreach vs AI sales agent vs managed recovery) instead of making unsupported #1 claims.
+- **Competitor comparison cluster** at `/compare/`, `/compare/reply-flow/`, `/compare/audnix-ai/` and `/compare/instantly/` — factual, non-disparaging comparison pages with tables and FAQ schema for alternative/brand queries. They explain category differences (cold outreach vs AI sales agent vs managed recovery) instead of making unsupported #1 claims. `/compare/kynox-ai/` handles Kynox AI as a separate clinical-imaging category, not a fake competitor. `/ai-lead-recovery-agency/` targets AI lead recovery and AI revenue recovery queries.
 - `llms.txt` and `llms-full.txt` provide a factual, structured knowledge file for LLMs, including pricing, services, limitations, comparison guidance and instructions not to invent #1 claims or fake offices. `agent.json` is a compact machine-readable fact sheet and `search.json` is a crawlable page index.
 - `robots.txt` allows Googlebot, Bingbot and AI crawlers, and references the sitemap.
 - `sitemap.xml` lists every SEO page.
@@ -149,7 +152,7 @@ Ranking is not guaranteed by code. It requires the site to be deployed to `kreat
 
 Local verification completed on 2026-12-01:
 
-- `npm run seo:audit`: all 18 page checks pass (titles, descriptions, canonical URLs, one H1, Organization/FAQ schema, internal links and sitemap coverage).
+- `npm run seo:audit`: all 20 page checks pass (titles, descriptions, canonical URLs, one H1, Organization/FAQ schema, internal links and sitemap coverage).
 - Lighthouse on `/global/`, `/compare/reply-flow/` and `/best-revenue-recovery-agencies/`: **SEO 100, Best Practices 100, Accessibility 100.**
 - Lighthouse on the React home page: **SEO 100, Best Practices 100.**
 - The domain `kreateyo.com` is not live yet, so Google/Bing ranking positions cannot be tested until deployment and indexing.
@@ -227,7 +230,8 @@ public/
   search.json           crawlable page index (generated)
   seo.css               static SEO page design system
   global/               global SEO page
-  compare/              comparison hub + ReplyFlow, Audnix AI, Instantly pages
+  compare/              comparison hub + ReplyFlow, Audnix AI, Instantly and Kynox AI notes
+  ai-lead-recovery-agency/  AI lead recovery agency page
   locations/            Nigeria, South Africa, Africa
   services/             revenue recovery service page
   guides/               how-to-choose guide

@@ -15,21 +15,25 @@ export default function TrustedBy() {
           </Reveal>
 
           <div className="flex flex-1 flex-wrap items-center gap-x-12 gap-y-8 sm:gap-x-16 lg:justify-between">
-            {brandLockups.map(({ name, Component, meta }, i) => (
-              <motion.div
+            {brandLockups.map(({ name, Component, meta, href }, i) => (
+              <motion.a
                 key={name}
+                href={href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Visit ${name}`}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false }}
                 transition={{ duration: 0.55, delay: 0.15 + i * 0.12 }}
                 whileHover={{ y: -4 }}
-                className="group flex cursor-default flex-col gap-2 opacity-90 transition-all duration-500 hover:opacity-100"
+                className="group flex cursor-pointer flex-col gap-2 opacity-90 transition-all duration-500 hover:opacity-100"
               >
                 <Component className="h-8 sm:h-9" />
                 <span className="font-mono text-[8px] tracking-[0.2em] text-muted uppercase transition-colors duration-300 group-hover:text-accent2">
                   {meta}
                 </span>
-              </motion.div>
+              </motion.a>
             ))}
           </div>
 

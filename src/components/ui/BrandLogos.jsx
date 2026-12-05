@@ -58,9 +58,9 @@ function ReplyFlowLockup({ className = 'h-9' }) {
 }
 
 export const brandLockups = [
-  { name: 'Kynox AI', Component: KynoxLockup, meta: 'AI INFRASTRUCTURE' },
-  { name: 'Audnix AI', Component: AudnixLockup, meta: 'SALES AGENTS' },
-  { name: 'ReplyFlow', Component: ReplyFlowLockup, meta: 'REVENUE AUTOMATION' },
+  { name: 'Kynox AI', Component: KynoxLockup, meta: 'AI INFRASTRUCTURE', href: 'https://kynoxai.pro' },
+  { name: 'Audnix AI', Component: AudnixLockup, meta: 'SALES AGENTS', href: 'https://audnixai.com' },
+  { name: 'ReplyFlow', Component: ReplyFlowLockup, meta: 'REVENUE AUTOMATION', href: 'https://replyflow.pro' },
 ]
 
 export { KynoxLockup, AudnixLockup, ReplyFlowLockup }
