@@ -4,8 +4,8 @@ import path from 'node:path'
 const SITE = 'https://kreateyo.com'
 const CAL = 'https://calendly.com/kreateyo'
 const EMAIL = 'team@kreateyo.com'
-const DATE = '2026-12-01'
-const UPDATED_LABEL = '1 December 2026'
+const DATE = '2026-12-05'
+const UPDATED_LABEL = '5 December 2026'
 
 const logo = `<svg viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 5L13 17L3 29" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 5V29" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M13 17L26 4" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17L26 30" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
