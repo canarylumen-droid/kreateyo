@@ -96,7 +96,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    *:not(input):not(textarea):not(select) {
+    .custom-cursor-ready *:not(input):not(textarea):not(select) {
       cursor: none;
     }
   }
@@ -229,47 +229,58 @@
   transition: opacity 0.5s ease;
 }
 
-/* ── Audnix-style arrow cursor + click ripple ─────────────────── */
+/* ── Brand hand cursor + click ripple ────────────────────────── */
 
 #audnix-cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
   will-change: transform;
+  contain: layout style;
   transition: opacity 0.15s ease;
   transform: translate3d(-100px, -100px, 0);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
 }
 #audnix-cursor .cursor-glyph {
   display: block;
-  transform-origin: 6px 3px;
+  width: 100%;
+  height: 100%;
+  transform-origin: 9px 6px;
   transition: transform 0.18s ease;
 }
 #audnix-cursor[data-active="true"] .cursor-glyph {
-  transform: scale(1.16) rotate(-3deg);
+  transform: scale(1.08) rotate(-2deg);
 }
 .audnix-ripple {
   position: fixed;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
   pointer-events: none;
-  background: rgba(34, 211, 238, 0.55);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 68%, transparent) 0%,
+    color-mix(in srgb, var(--accent-2) 46%, transparent) 54%,
+    transparent 72%
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-2) 55%, transparent),
+    0 0 20px color-mix(in srgb, var(--accent) 42%, transparent);
   transform: translate(-50%, -50%) scale(0);
-  animation: audnix-ripple 0.45s ease-out forwards;
+  animation: audnix-ripple 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
 }
 @keyframes audnix-ripple {
   0% {
     transform: translate(-50%, -50%) scale(0);
-    opacity: 0.8;
+    opacity: 0.9;
   }
   100% {
-    transform: translate(-50%, -50%) scale(2.5);
+    transform: translate(-50%, -50%) scale(3);
     opacity: 0;
   }
 }
@@ -278,6 +289,23 @@
   .audnix-ripple {
     display: none !important;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  #audnix-cursor,
+  .audnix-ripple {
+    display: none !important;
+  }
+}
+
+[data-torch-lite="true"] .torch-halo,
+[data-torch-lite="true"] .torch-grid {
+  display: none;
+}
+[data-torch-lite="true"] .torch-aura {
+  filter: blur(48px);
+}
+[data-torch-lite="true"] .torch-core {
+  filter: blur(18px);
 }
 
 .static-preview .torch-core,

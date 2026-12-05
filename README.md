@@ -9,8 +9,9 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 ## What's inside
 
 - **Automatic day/night theme** — a fresh visit starts light during the day and dark at night, based on the IP timezone (device timezone fallback). Day is 07:00–18:59 in that timezone; outside it starts dark. The manual toggle persists across the landing page, legal pages and every static SEO page. The light theme uses one warm cream surface system (no near-white cards) across the hero, console and forms.
-- **Hero with torch light** — pointer-following spotlight, aura, lens halo and a brighter grid patch under the cursor. Responsive across desktop and mobile, with the Recovery OS feed positioned high on mobile.
-- **Audnix-style cursor + ripple** — custom arrow cursor, cyan click ripple, subtle hover scale on buttons and native I-beam over form fields.
+- **Hero with torch light** — pointer-following spotlight, aura, lens halo and a brighter grid patch under the cursor. Position is cached, painted once per animation frame, and a lighter mode disables the halo/grid on low-power devices.
+- **Brand hand cursor + ripple** — the supplied pointing-hand SVG, a purple/cyan click ripple, subtle hover scale on buttons and native I-beam over form fields. One rAF write per frame; no layout reads on pointermove.
+- **Replay on scroll** — headings, cards, counters and story visuals animate in again when scrolled back into view, not just on the first page load.
 - **Recovery OS live feed** — anonymized operator replies, real avatars, statuses, recovered values and a sparkline that draws itself.
 - **Audience coverage** — B2B SaaS, agencies, local/multi-location operators, founder-led teams and enterprise revenue orgs, each with pain, what we run, and the intelligence we read.
 - **December window** — a live countdown and Q4-specific pain around budget freezes, champion handoffs and procurement queues.
@@ -18,11 +19,11 @@ A $600/month base + performance-fee offer, a free recovery audit, Calendly booki
 - **Editable offer ladder** — free Recovery Audit, Recovery Sprint ($600/mo + performance), Recovery OS ($800/mo + performance) and a custom embedded pod for agencies.
 - **Real integrations** — 136 real provider logos in marquees, six filterable categories, and a read/write wiring diagram.
 - **Proof** — recovery case cards with animated charts, radar and thread visuals; operator notes with portraits; a screenshot-style recovered reply and a verified-results panel.
-- **Lead storage** — contact and waitlist submissions are written as structured rows to Neon PostgreSQL through a Vercel function, with a CSV export and a local backup script. FormSubmit, Web3Forms and a pre-filled email draft remain as fallbacks when the API is unavailable.
+- **Lead storage** — contact and waitlist submissions are written as structured rows to Neon PostgreSQL through a Vercel function (or the Railway Node adapter), with a CSV export and a local backup script. FormSubmit, Web3Forms and a pre-filled email draft remain as fallbacks when the API is unavailable.
 - **Protocol, FAQ, CTA and contact** — approval-first workflow, performance fee mechanics, editorial FAQ, working contact form with a pre-filled audit email fallback.
 - **Legal pages** — full Privacy, Terms and Security pages behind hash routes.
 - **Waitlist + cookie consent** — the footer waitlist stores only the email locally and sends it through the form provider (or the Neon API on Vercel); email syntax + MX are checked first. A clean, theme-aware cookie card appears after a short delay.
-- **Global SEO + LLM layer** — global-first metadata, Open Graph/WhatsApp image, Twitter cards, JSON-LD Organization/ProfessionalService/Offers/FAQ, a global SEO page plus Nigeria, South Africa, Africa, services, pricing, guide and about pages, `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, IndexNow key and a technical SEO audit script.
+- **Global SEO + LLM layer** — global-first metadata, Open Graph/WhatsApp image, Twitter cards, JSON-LD Organization/ProfessionalService/Offers/FAQ, a global SEO page plus Nigeria, South Africa, Africa, services, pricing, FAQ, guide and about pages, `llms.txt`, `llms-full.txt`, `agent.json`, `search.json`, `robots.txt`, `sitemap.xml`, IndexNow key and a technical SEO audit script.
 
 ![Pricing, light](docs/screenshots/pricing-light.png)
 
@@ -107,6 +108,7 @@ The main app is `/`. These static, crawlable pages are generated into `public/` 
 - `/b2b-saas/`
 - `/sales-teams/`
 - `/pricing/`
+- `/faq/`
 - `/guides/how-to-choose-a-revenue-recovery-agency/`
 - `/about/`
 
@@ -130,13 +132,15 @@ The site is wired for global discovery, not just one country:
 ![Global SEO page](docs/screenshots/seo-global.png)
 
 - Global-first title, description, H1 content, Organization and ProfessionalService schema with `areaServed` for Worldwide, Nigeria, South Africa and Africa.
-- Dedicated `/global/`, `/agencies/`, `/b2b-saas/`, `/sales-teams/`, location, service, pricing, guide and about pages with unique copy, FAQs, breadcrumbs, canonical URLs, Open Graph data and Service/Article/AboutPage schema.
+- Dedicated `/global/`, `/agencies/`, `/b2b-saas/`, `/sales-teams/`, location, service, pricing, FAQ, guide and about pages with unique copy, FAQs, breadcrumbs, canonical URLs, Open Graph data and Service/Article/AboutPage schema.
 - **Competitor comparison cluster** at `/compare/`, `/compare/reply-flow/`, `/compare/audnix-ai/` and `/compare/instantly/` — factual, non-disparaging comparison pages with tables and FAQ schema for alternative/brand queries. They explain category differences (cold outreach vs AI sales agent vs managed recovery) instead of making unsupported #1 claims.
-- `llms.txt` and `llms-full.txt` provide a factual, structured knowledge file for LLMs, including pricing, services, limitations, comparison guidance and instructions not to invent #1 claims or fake offices.
+- `llms.txt` and `llms-full.txt` provide a factual, structured knowledge file for LLMs, including pricing, services, limitations, comparison guidance and instructions not to invent #1 claims or fake offices. `agent.json` is a compact machine-readable fact sheet and `search.json` is a crawlable page index.
 - `robots.txt` allows Googlebot, Bingbot and AI crawlers, and references the sitemap.
 - `sitemap.xml` lists every SEO page.
+- Canonical host is `https://kreateyo.com`; `www.kreateyo.com` 301-redirects to it in `vercel.json` and `server.js`.
+- PNG favicons (`favicon-48x48.png`, `favicon-96x96.png`, `icon-192.png`, `icon-512.png`) support Google's search-result favicon and the Organization logo.
 - IndexNow is wired for Bing/Yandex/Naver: after deployment run `npm run seo:postdeploy` (or `npm run seo:indexnow` if the site is already live). The key file is in `public/` and must remain accessible at the live domain.
-- Deployment automation: `npm run deploy` builds and npm automatically runs `postdeploy`, which waits for the live sitemap and submits IndexNow. The GitHub Action `.github/workflows/indexnow.yml` does the same on every push to `main` after the host finishes deploying. It skips with a warning if the domain is not live; set `INDEXNOW_STRICT=1` to make that a failure.
+- Deployment automation: `npm run deploy` builds and npm automatically runs `postdeploy`, which waits for the live sitemap and submits IndexNow. The GitHub Action `.github/workflows/indexnow.yml` does the same on every push to `main` after the host finishes deploying. It skips with a warning if the domain is not live; set `INDEXNOW_STRICT=1` to make that a failure. `.github/workflows/build.yml` runs a clean install, regenerates the SEO pages, runs the audit and builds on every push/PR.
 - Internal links from the React footer and every static page connect the global, regional, service, pricing, guide and about pages.
 
 **No hidden keyword text or cloaking.** The regional/global content is real, visible content on crawlable URLs. Hidden text is a Google spam risk, so it was intentionally not used.
@@ -145,7 +149,7 @@ Ranking is not guaranteed by code. It requires the site to be deployed to `kreat
 
 Local verification completed on 2026-12-01:
 
-- `npm run seo:audit`: all 17 page checks pass (titles, descriptions, canonical URLs, one H1, Organization/FAQ schema, internal links and sitemap coverage).
+- `npm run seo:audit`: all 18 page checks pass (titles, descriptions, canonical URLs, one H1, Organization/FAQ schema, internal links and sitemap coverage).
 - Lighthouse on `/global/`, `/compare/reply-flow/` and `/best-revenue-recovery-agencies/`: **SEO 100, Best Practices 100, Accessibility 100.**
 - Lighthouse on the React home page: **SEO 100, Best Practices 100.**
 - The domain `kreateyo.com` is not live yet, so Google/Bing ranking positions cannot be tested until deployment and indexing.
@@ -154,13 +158,19 @@ Competitor-brand and "alternative" queries (ReplyFlow, Audnix AI, Instantly) are
 
 ### Search Console / indexing checklist
 
-1. Deploy to `kreateyo.com` or update the canonical/OG URLs and `SITE_URL` to the real domain.
-2. In Google Search Console, add the domain property, copy the verification meta tag token, and run `npm run seo:gsc YOUR_TOKEN` (or insert the meta tag at the marked comment in `index.html`).
+1. Deploy to `kreateyo.com` or update the canonical/OG URLs and `SITE_URL` to the real domain. Use `https://kreateyo.com` as the canonical host; `www.kreateyo.com` must 301 to it.
+2. In Google Search Console, add the **domain property** for `kreateyo.com` and verify by DNS TXT at the registrar (recommended; covers apex and `www`). If using the URL-prefix method, run `npm run seo:gsc YOUR_TOKEN` and rebuild, or insert the meta tag at the marked comment in `index.html`.
 3. Submit `https://kreateyo.com/sitemap.xml`.
-4. Use URL Inspection to request indexing for `/`, `/global/`, `/compare/`, the three comparison pages, `/best-revenue-recovery-agencies/`, `/agencies/`, `/b2b-saas/`, `/sales-teams/`, the three location pages, `/services/revenue-recovery/`, `/pricing/`, the guide and `/about/`.
-5. Submit the same sitemap in Bing Webmaster Tools. After deployment, `npm run seo:postdeploy` (or the GitHub Action on `main`) waits for the live sitemap and submits IndexNow; the workflow is in `.github/workflows/indexnow.yml`.
-6. Validate structured data with Google Rich Results Test and run Lighthouse SEO on `/` plus one static page.
-7. Add real client reviews/case studies and earn backlinks from agency directories, partner sites and industry publications. That off-page work is what turns technical readiness into rankings.
+4. Use URL Inspection to request indexing for `/`, `/global/`, `/compare/`, the three comparison pages, `/best-revenue-recovery-agencies/`, `/agencies/`, `/b2b-saas/`, `/sales-teams/`, the three location pages, `/services/revenue-recovery/`, `/pricing/`, `/faq/`, the guide and `/about/`.
+5. Confirm the favicon assets return 200: `/favicon.ico`, `/favicon-48x48.png`, `/favicon-96x96.png`, `/icon-192.png` and `/icon-512.png`. Google may take days to refresh the search-result favicon; the Organization logo points to `/icon-512.png`.
+6. Submit the same sitemap in Bing Webmaster Tools. After deployment, `npm run seo:postdeploy` (or the GitHub Action on `main`) waits for the live sitemap and submits IndexNow; the workflow is in `.github/workflows/indexnow.yml`.
+7. Test the machine-readable surface from curl:
+   - `curl https://kreateyo.com/llms.txt`
+   - `curl https://kreateyo.com/agent.json`
+   - `curl https://kreateyo.com/search.json`
+   - `curl https://kreateyo.com/sitemap.xml`
+8. Validate structured data with Google Rich Results Test and run Lighthouse SEO on `/` plus one static page.
+9. Add real client reviews/case studies and earn backlinks from agency directories, partner sites and industry publications. That off-page work is what turns technical readiness into rankings.
 
 Current local audit: **all static SEO page checks pass** (titles, descriptions, canonical URLs, one H1, Organization schema, FAQ schema, internal links and sitemap coverage). `npm run seo:audit` shows the table.
 
@@ -170,8 +180,9 @@ Current local audit: **all static SEO page checks pass** (titles, descriptions, 
 src/
   components/
     ui/                 reusable primitives (reveal, split words, counter, typing, marquee, magnetic button, icons)
+    CustomCursor.jsx    hand cursor + branded click ripple
     Hero.jsx            hero copy, stats, ticker
-    HeroTorch.jsx       pointer-following torch + grid reveal
+    HeroTorch.jsx       optimized pointer torch + grid reveal
     HeroConsole.jsx     Recovery OS live feed
     TrustedBy.jsx       real inline brand lockups
     Problem.jsx         the silent leak / graveyard stats
@@ -199,12 +210,21 @@ api/
   leads.js              Vercel function: insert lead + CSV export
 db/
   schema.sql            Neon table, indexes and export view
-vercel.json             Vercel build/output/function config
+vercel.json             Vercel build/output/redirect/function config
+railway.json            Railway Docker healthcheck config
+server.js               Express static + API adapter for Railway
+Dockerfile              multi-stage production image
 .env.example            Neon + export token template
 public/
   og.png                1200x630 social share image
   favicon.svg
+  favicon-48x48.png
+  favicon-96x96.png
+  icon-192.png
+  icon-512.png
   apple-touch-icon.png
+  agent.json            compact machine-readable fact sheet
+  search.json           crawlable page index (generated)
   seo.css               static SEO page design system
   global/               global SEO page
   compare/              comparison hub + ReplyFlow, Audnix AI, Instantly pages
@@ -212,6 +232,7 @@ public/
   services/             revenue recovery service page
   guides/               how-to-choose guide
   pricing/              pricing page
+  faq/                  buyer and AI-agent FAQ
   about/                about page
   llms.txt
   llms-full.txt
@@ -263,12 +284,30 @@ Do not commit `.env`. The CSV is an export, not a blob inside Postgres — rows 
 
 If you want the GitHub Pages mirror to write to Neon too, build it with `VITE_API_URL=https://your-vercel-app.vercel.app/api/leads` and set `ALLOWED_ORIGIN=https://canarylumen-droid.github.io` in Vercel. Without that, the mirror uses the email fallbacks.
 
+## Railway (optional)
+
+Railway cannot run Vercel functions directly, so the repo includes a Node adapter:
+
+- `server.js` serves `dist` and mounts `/api/leads` with the same Neon handler.
+- `Dockerfile` builds the Vite app and runs the Node server in production.
+- `railway.json` sets the Dockerfile builder and healthcheck at `/health`.
+- `www.kreateyo.com` 301-redirects to `kreateyo.com` inside `server.js` as well as Vercel.
+
+Railway setup:
+
+1. Create a Railway project from the GitHub repo.
+2. Add `DATABASE_URL` (pooled Neon string) and `ADMIN_EXPORT_TOKEN` as variables.
+3. Railway builds the Dockerfile, runs `node server.js`, and checks `/health`.
+4. Attach `kreateyo.com` and `www.kreateyo.com`; keep `kreateyo.com` as the canonical host.
+
+The lead API and CSV export work the same on Railway as on Vercel.
+
 ## Deployment notes
 
 **Public preview / mirror:** https://canarylumen-droid.github.io/ — hosted on GitHub Pages, independent of the local PC. The canonical SEO URL remains `https://kreateyo.com/` until the real domain is connected.
 
-1. Deploy the Vite build to Vercel (recommended; it runs the Neon lead API). Netlify, Cloudflare Pages or GitHub Pages still work as static hosts, but will use the email fallback instead of the database.
-2. Update `SITE_URL` in `src/lib/site.js`, the canonical URL and `og:image` URLs in `index.html` to the live domain so WhatsApp/LinkedIn fetch the preview from the right host.
+1. Deploy the Vite build to Vercel (recommended; it runs the Neon lead API). Railway is the alternative full-stack host via `server.js` + `Dockerfile`. Netlify, Cloudflare Pages or GitHub Pages still work as static hosts, but will use the email fallback instead of the database.
+2. Update `SITE_URL` in `src/lib/site.js`, the canonical URL and `og:image` URLs in `index.html` to the live domain so WhatsApp/LinkedIn fetch the preview from the right host. Keep `https://kreateyo.com` canonical and redirect `www`.
 3. Set up the Neon API (above) and/or activate FormSubmit as an email relay. Web3Forms needs a valid key.
 4. Set up `https://calendly.com/kreateyo` before launch (all CTAs currently point there).
 5. Complete the Search Console/indexing checklist above. On Vercel/Netlify auto-deploy from `main`, the IndexNow GitHub Action runs after the push and waits for the live sitemap; for manual deployments run `npm run seo:postdeploy` after upload. `npm run deploy` also triggers the postdeploy hook automatically.

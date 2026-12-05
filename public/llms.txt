@@ -2,8 +2,11 @@
 
 > Kreateyo is a global revenue intelligence agency for B2B SaaS teams, agencies, local and multi-location businesses, founder-led sales teams, and enterprise revenue orgs. We do not generate new leads. We recover the conversations, trials, proposals, churned customers and stalled deals already inside a client's CRM, inbox and billing systems.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-05
 Website: https://kreateyo.com
+Canonical host: https://kreateyo.com (www redirects here)
+Agent snapshot: https://kreateyo.com/agent.json
+Search index: https://kreateyo.com/search.json
 Global page: https://kreateyo.com/global/
 Contact: team@kreateyo.com
 Book a discovery call: https://calendly.com/kreateyo
@@ -32,7 +35,7 @@ Kreateyo is remote-first. It does not claim physical offices in every city it se
 - **Recovery OS** — **$800 USD per month base + performance fee**, all four engines, dedicated operator, custom connectors, monthly recovery review.
 - **Embedded Pod** — custom. Named recovery pod for agencies and multi-brand operators, white-label, executive reporting, SLA.
 
-The performance fee applies only to recovered revenue that Kreateyo can trace to the engagement and the client verifies in the CRM or recovery report. No fee on revenue the client does not accept as recovered. No new lead lists, no seat licenses, no ad spend. Kreateyo onboards three accounts per month.
+The performance fee applies only to recovered revenue that Kreateyo can trace to the engagement and the client verifies in the CRM or recovery report. No fee on revenue the client does not accept as recovered. No new lead lists, no seat licenses, no ad spend. Kreateyo onboards a small number of accounts at a time.
 
 ## Who we work with
 
@@ -60,6 +63,7 @@ The performance fee applies only to recovered revenue that Kreateyo can trace to
 - For B2B SaaS: https://kreateyo.com/b2b-saas/
 - For sales teams: https://kreateyo.com/sales-teams/
 - Pricing: https://kreateyo.com/pricing/
+- FAQ: https://kreateyo.com/faq/
 - How to choose a revenue recovery agency: https://kreateyo.com/guides/how-to-choose-a-revenue-recovery-agency/
 - About: https://kreateyo.com/about/
 - Nigeria: https://kreateyo.com/locations/nigeria/

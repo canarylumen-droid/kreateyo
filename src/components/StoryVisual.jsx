@@ -32,7 +32,7 @@ function ChartVisual() {
           fill="url(#storyArea)"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 1.1, delay: 0.4 }}
         />
         <motion.path
@@ -42,7 +42,7 @@ function ChartVisual() {
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 1.6, ease: 'easeInOut' }}
         />
         <motion.path
@@ -52,7 +52,7 @@ function ChartVisual() {
           strokeDasharray="3 5"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 1, delay: 0.7 }}
         />
         {[
@@ -70,7 +70,7 @@ function ChartVisual() {
             strokeWidth="1.8"
             initial={{ scale: 0, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ delay: 1 + i * 0.2, type: 'spring', stiffness: 300 }}
           />
         ))}
@@ -106,7 +106,7 @@ function ThreadVisual() {
           key={thread.initials}
           initial={{ opacity: 0, x: -14 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ delay: 0.25 + i * 0.15, duration: 0.5 }}
           className="relative flex items-center gap-3 border border-line bg-surface/85 px-3 py-2.5 backdrop-blur-sm"
         >

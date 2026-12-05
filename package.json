@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "start": "node server.js",
     "deploy": "npm run build",
     "postdeploy": "node scripts/postdeploy-seo.mjs",
     "seo:pages": "node scripts/generate-seo-pages.mjs",
@@ -21,6 +22,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.1.12",
+    "express": "^4.22.3",
     "framer-motion": "^12.23.12",
     "motion": "^12.23.12",
     "react": "^19.1.1",
@@ -38,5 +40,8 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "vite": "^7.1.2"
+  },
+  "overrides": {
+    "tar": "^8.1.2"
   }
 }

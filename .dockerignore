@@ -1,0 +1,12 @@
+node_modules
+node_modules_broken_*
+dist
+.git
+.github
+.vscode
+.env
+.env.*
+data
+docs
+coverage
+*.log

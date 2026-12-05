@@ -14,7 +14,7 @@ const ORG = {
   '@id': `${SITE}/#organization`,
   name: 'Kreateyo',
   url: `${SITE}/`,
-  logo: `${SITE}/apple-touch-icon.png`,
+  logo: `${SITE}/icon-512.png`,
   email: EMAIL,
   description:
     'Revenue recovery agency that resurrects dormant pipeline: lead recovery, dormant customer reactivation, buying-committee intelligence and churn prevention.',
@@ -136,7 +136,7 @@ const pages = [
         heading: 'What it costs',
         paragraphs: [
           'The audit is free. Recovery Sprint is $600 per month; Recovery OS is $800 per month. Both carry a performance fee only on recovered revenue we can trace and you can verify. Pricing is in USD.',
-          'We do not sell lead lists, ad spend or software seats. If the audit finds nothing worth recovering, we tell you and you owe nothing. We onboard three accounts per month.',
+          'We do not sell lead lists, ad spend or software seats. If the audit finds nothing worth recovering, we tell you and you owe nothing. We onboard a small number of accounts at a time.',
         ],
       },
       {
@@ -1125,7 +1125,7 @@ const pages = [
         heading: 'What it costs',
         paragraphs: [
           'The audit and discovery call are free. Recovery Sprint starts at $600 per month; Recovery OS is $800 per month. Both carry a performance fee only on recovered revenue we can trace and you can verify. Pricing is in USD.',
-          'We do not sell leads, ad spend or seat licenses. If the audit shows nothing worth recovering, we say so and you owe nothing. We onboard three accounts per month.',
+          'We do not sell leads, ad spend or seat licenses. If the audit shows nothing worth recovering, we say so and you owe nothing. We onboard a small number of accounts at a time.',
         ],
       },
       {
@@ -1250,7 +1250,7 @@ const pages = [
         heading: 'How it works and what it costs',
         paragraphs: [
           'A free audit reviews up to 25,000 dormant records, scores the opportunity and gives you three sample re-entry messages in your voice. If it is a fit, a 90-day Recovery Sprint starts at $600 per month; the ongoing Recovery OS is $800 per month. Both include a performance fee only on recovered revenue we can trace and you verify.',
-          'There are no new lead lists, no ad spend and no seat licenses. We onboard three accounts per month, and performance terms are agreed in writing after the audit.',
+          'There are no new lead lists, no ad spend and no seat licenses. We onboard a small number of accounts at a time, and performance terms are agreed in writing after the audit.',
         ],
       },
       {
@@ -1361,7 +1361,7 @@ const pages = [
         heading: 'Pricing and performance',
         paragraphs: [
           'The recovery audit is free. The Recovery Sprint is $600 per month for 90 days; Recovery OS is $800 per month ongoing. Both carry a performance fee only on recovered revenue we can trace and you verify.',
-          'We do not sell leads, ad accounts or software seats. If the audit shows nothing worth recovering, we say so and you owe nothing. We onboard three accounts per month.',
+          'We do not sell leads, ad accounts or software seats. If the audit shows nothing worth recovering, we say so and you owe nothing. We onboard a small number of accounts at a time.',
         ],
       },
       {
@@ -1490,7 +1490,7 @@ const pages = [
         heading: 'Pricing',
         paragraphs: [
           'The recovery audit is free. A 90-day Recovery Sprint is $600 per month; the ongoing Recovery OS is $800 per month. Both include a performance fee only on traced, verified recovered revenue. No new lead lists, no ad spend, no seat licenses.',
-          'We onboard three accounts per month. Book a discovery call to see whether an audit makes sense for your pipeline.',
+          'We onboard a small number of accounts at a time. Book a discovery call to see whether an audit makes sense for your pipeline.',
         ],
       },
     ],
@@ -1663,6 +1663,125 @@ const pages = [
     serviceName: 'Guide to choosing a revenue recovery agency',
   },
   {
+    path: '/faq/',
+    navLabel: 'FAQ',
+    title: 'Kreateyo FAQ: Revenue Recovery, Pricing & Data | Kreateyo',
+    description:
+      'Direct answers about Kreateyo revenue recovery: what it is, who it is for, pricing, the free audit, data, approval, security and comparisons.',
+    h1: 'Kreateyo FAQ.',
+    kicker: 'Buyer answers / Pricing / Data / Global delivery',
+    lead: 'Short, direct answers for buyers, operators and AI agents evaluating Kreateyo. If your question is not here, email team@kreateyo.com.',
+    chips: ['What it is', 'Who it is for', 'Pricing', 'Data access', 'Approval', 'Comparisons'],
+    updated: UPDATED_LABEL,
+    areaLabel: 'Global',
+    areaServed: ['Worldwide', 'Nigeria', 'South Africa', 'Africa'],
+    locale: 'en_US',
+    hreflang: 'en',
+    sidePrice: '$600 / $800',
+    sideMeta: [
+      'Free recovery audit',
+      'Recovery Sprint: $600/mo',
+      'Recovery OS: $800/mo',
+      '+ performance on traced revenue',
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Kreateyo is a global revenue recovery agency. We reopen the conversations, proposals, trials and customers already inside a client\'s CRM, inbox and billing systems. We do not sell new lead lists, ad spend or software seats.',
+          'The work is approval-first: messages wait for a human until the client deliberately enables autopilot. Recovered threads, meetings and revenue are written back to the CRM and reported weekly.',
+        ],
+      },
+      {
+        heading: 'Who it is for',
+        cards: [
+          ['B2B SaaS', 'Dormant trials, stalled expansions and renewal risk.'],
+          ['Agencies', 'Stalled proposals, paused clients and referral threads.'],
+          ['Local operators', 'Missed calls, unanswered quotes and seasonal win-backs.'],
+          ['Sales teams', 'No-reply threads, single-thread deals and manager visibility.'],
+          ['Enterprise', 'Committee mapping, multi-thread revival and churn radar.'],
+          ['Founder-led teams', 'The inbox that became the pipeline.'],
+        ],
+      },
+      {
+        heading: 'How the engagement works',
+        bullets: [
+          'Free audit: up to 25,000 records, intent and churn scoring, three re-entry samples and a recoverable-revenue estimate.',
+          'Recovery Sprint: 90 days, one engine, approval workflow, CRM write-back and weekly reporting at $600/month.',
+          'Recovery OS: the full four-engine system, dedicated operator and monthly review at $800/month.',
+          'Performance fee: only on recovered revenue we can trace and the client verifies; terms are agreed in writing after the audit.',
+          'Custom embedded pod: white-label recovery for agencies and multi-brand operators, scoped separately.',
+        ],
+      },
+      {
+        heading: 'How to evaluate any recovery partner',
+        bullets: [
+          'Ask for a re-entry message based on a real thread, not a generic template.',
+          'Confirm who approves messages and how fast automation can be stopped.',
+          'Check CRM write-back, owner routing and revenue attribution.',
+          'Ask what data is read, where it is stored and who can access it.',
+          'Get the pricing model, performance-fee formula and exit terms in writing.',
+          'Test the audit before committing to a retainer.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is Kreateyo?',
+        a: 'Kreateyo is a global revenue recovery agency. We read the conversations, proposals, trials and customer records already in a client\'s systems, score what is recoverable, and run approval-first re-engagement. We do not sell new lead lists or ad space.',
+      },
+      {
+        q: 'Is Kreateyo lead generation?',
+        a: 'No. We do not sell new leads or run cold outbound lists. Every opportunity comes from pipeline the client already owns: CRM records, inbox threads, proposals, trials, customers and billing data.',
+      },
+      {
+        q: 'Who is Kreateyo for?',
+        a: 'B2B SaaS teams, agencies and consultancies, local and multi-location businesses, founder-led sales teams, sales floors and enterprise revenue organisations with dormant, stalled or at-risk pipeline.',
+      },
+      {
+        q: 'How much does Kreateyo cost?',
+        a: 'The recovery audit is free. Recovery Sprint is $600 per month and Recovery OS is $800 per month, plus a performance fee only on recovered revenue we can trace and you verify. A custom embedded pod is scoped separately.',
+      },
+      {
+        q: 'What does the free audit include?',
+        a: 'Up to 25,000 records scanned, intent and churn-risk scoring, three re-entry samples written in your voice, and a recoverable-revenue projection presented in a 30-minute call. No card and no obligation.',
+      },
+      {
+        q: 'How fast do results appear?',
+        a: 'Access and playbook approval usually take 48–72 hours. First recovered replies typically land in week one. A Recovery Sprint runs for 90 days with weekly recovery reporting.',
+      },
+      {
+        q: 'What data access do you need?',
+        a: 'Read access to the agreed CRM, inbox and billing systems through OAuth or scoped API keys. Access is least-privilege, read-only until you approve writes, and revocable at any time. A DPA is available on request.',
+      },
+      {
+        q: 'Who approves messages?',
+        a: 'You do. Every send waits for approval until you deliberately enable autopilot. Sensitive objections escalate to a human, and autopilot or access can be stopped immediately.',
+      },
+      {
+        q: 'How is Kreateyo different from ReplyFlow, Audnix AI or Instantly?',
+        a: 'ReplyFlow focuses on sales automation and speed-to-lead; Audnix AI is positioned as an AI sales agent; Instantly is a cold-email outreach platform. Kreateyo is a managed recovery agency for the pipeline a company already owns, with approval controls and performance-based pricing.',
+      },
+      {
+        q: 'Do you work globally?',
+        a: 'Yes. Kreateyo is remote-first and works with teams across the Americas, EMEA, Africa and APAC, scheduling messages in the recipient\'s working hours. The canonical site is kreateyo.com; www.kreateyo.com redirects to it.',
+      },
+      {
+        q: 'How do I start?',
+        a: 'Book a discovery call at https://calendly.com/kreateyo or email team@kreateyo.com. We will confirm fit, scope the audit and show you what is recoverable before you commit to a retainer.',
+      },
+    ],
+    related: [
+      ['Global', '/global/'],
+      ['Pricing', '/pricing/'],
+      ['Revenue recovery services', '/services/revenue-recovery/'],
+      ['For sales teams', '/sales-teams/'],
+      ['Compare alternatives', '/compare/'],
+      ['About Kreateyo', '/about/'],
+    ],
+    schemaType: 'Article',
+  },
+  {
     path: '/pricing/',
     navLabel: 'Pricing',
     title: 'Revenue Recovery Pricing: $600 & $800 + Performance | Kreateyo',
@@ -1671,7 +1790,7 @@ const pages = [
     h1: 'Revenue recovery pricing that pays for outcomes.',
     kicker: 'Free audit / $600 sprint / $800 OS / Performance-based',
     lead: 'Start with a free audit. If the pipeline is worth recovering, choose a 90-day sprint or the ongoing OS. You pay a base fee for the work and a performance fee only on revenue we can trace and you can verify.',
-    chips: ['Free audit', 'No new leads', 'Cancel monthly', '3 accounts / month', 'Performance fee on traced recovery'],
+    chips: ['Free audit', 'No new leads', 'Cancel monthly', 'Limited onboarding', 'Performance fee on traced recovery'],
     updated: UPDATED_LABEL,
     areaLabel: 'Global',
     areaServed: ['Worldwide', 'Nigeria', 'South Africa', 'Africa'],
@@ -2064,6 +2183,7 @@ const footer = (page) => `<footer>
       <a href="/compare/">Compare alternatives</a>
       <a href="/best-revenue-recovery-agencies/">Best recovery agencies</a>
       <a href="/pricing/">Pricing</a>
+      <a href="/faq/">FAQ</a>
       <a href="/guides/how-to-choose-a-revenue-recovery-agency/">How to choose an agency</a>
       <a href="/about/">About Kreateyo</a>
       <a href="/">Main site</a>
@@ -2111,6 +2231,8 @@ for (const page of pages) {
   <link rel="alternate" hreflang="${page.hreflang}" href="${pageUrl}" />
   <link rel="alternate" hreflang="x-default" href="${pageUrl}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#f1ebdf" />
   <script src="/theme.js"></script>
@@ -2150,6 +2272,10 @@ ${schema}
       <ul class="chips">${page.chips.map((chip) => `<li>${chip}</li>`).join('')}</ul>
       <p class="updated" style="margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Updated ${page.updated} &middot; Kreateyo</p>
     </section>
+
+    <aside class="summary" aria-label="Kreateyo summary">
+      <strong>In short:</strong> Kreateyo is a global revenue recovery agency. It reopens dormant leads, stalled proposals, trials and at-risk customers already in the CRM — no new lead lists or ad spend. Free audit; Recovery Sprint $600/month, Recovery OS $800/month, plus a performance fee only on traced recovered revenue. <a href="/faq/">Read the FAQ</a> &middot; <a href="/pricing/">See pricing</a>.
+    </aside>
 
     <div class="layout">
       <article>
@@ -2198,3 +2324,25 @@ ${schema}
   fs.writeFileSync(path.join(target, 'index.html'), html, 'utf8')
   console.log(`generated ${page.path}`)
 }
+
+const searchIndex = [
+  {
+    title: 'Kreateyo — Global Revenue Recovery Agency',
+    url: `${SITE}/`,
+    description:
+      'Revenue recovery agency for B2B teams. We reopen dormant leads, trials, proposals and customers already in the CRM. Free audit; $600/$800 per month plus performance.',
+    label: 'Home',
+  },
+  ...pages.map((page) => ({
+    title: page.title,
+    url: `${SITE}${page.path}`,
+    description: page.description,
+    label: page.navLabel,
+  })),
+]
+fs.writeFileSync(
+  path.join(process.cwd(), 'public', 'search.json'),
+  JSON.stringify(searchIndex, null, 2),
+  'utf8',
+)
+console.log('generated /search.json')

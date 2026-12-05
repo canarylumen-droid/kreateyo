@@ -18,6 +18,7 @@ const pages = [
   { file: 'sales-teams/index.html', url: `${SITE}/sales-teams/`, label: 'Sales teams' },
   { file: 'services/revenue-recovery/index.html', url: `${SITE}/services/revenue-recovery/`, label: 'Services' },
   { file: 'pricing/index.html', url: `${SITE}/pricing/`, label: 'Pricing' },
+  { file: 'faq/index.html', url: `${SITE}/faq/`, label: 'FAQ' },
   { file: 'guides/how-to-choose-a-revenue-recovery-agency/index.html', url: `${SITE}/guides/how-to-choose-a-revenue-recovery-agency/`, label: 'Guide' },
   { file: 'locations/nigeria/index.html', url: `${SITE}/locations/nigeria/`, label: 'Nigeria' },
   { file: 'locations/south-africa/index.html', url: `${SITE}/locations/south-africa/`, label: 'South Africa' },

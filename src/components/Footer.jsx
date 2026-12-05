@@ -33,6 +33,7 @@ const COLUMNS = [
       { label: 'Results', href: '#our-work' },
       { label: 'Testimonials', href: '#testimonials' },
       { label: 'FAQ', href: '#faq' },
+      { label: 'FAQ page', href: '/faq/' },
     ],
   },
   {

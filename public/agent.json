@@ -1,0 +1,105 @@
+{
+  "name": "Kreateyo",
+  "url": "https://kreateyo.com/",
+  "canonicalHost": "kreateyo.com",
+  "wwwBehavior": "www.kreateyo.com redirects to kreateyo.com",
+  "updated": "2026-12-05",
+  "summary": "Kreateyo is a global revenue recovery agency. It reopens dormant leads, stalled proposals, trials, churned customers and at-risk renewals already inside a client's CRM, inbox and billing systems. It does not sell new lead lists, ad spend or software seats.",
+  "not": [
+    "lead generation vendor",
+    "list broker",
+    "ad agency",
+    "cold email software"
+  ],
+  "pricing": {
+    "currency": "USD",
+    "audit": "Free. Up to 25,000 records, intent and churn scoring, three re-entry samples and a recoverable-revenue estimate.",
+    "recoverySprint": "$600 per month plus a performance fee on traced recovered revenue.",
+    "recoveryOs": "$800 per month plus a performance fee on traced recovered revenue.",
+    "embeddedPod": "Custom scope for agencies and multi-brand operators.",
+    "performanceFee": "Only on recovered revenue Kreateyo can trace to the engagement and the client verifies. Terms are agreed in writing after the audit."
+  },
+  "services": [
+    "Lead recovery",
+    "Dormant customer reactivation",
+    "Buying-committee intelligence",
+    "Predictive churn prevention"
+  ],
+  "audiences": [
+    "B2B SaaS",
+    "Agencies and consultancies",
+    "Local and multi-location businesses",
+    "Founder-led sales teams",
+    "Sales teams",
+    "Enterprise revenue organisations"
+  ],
+  "delivery": {
+    "model": "Remote-first, approval-first managed service",
+    "coverage": "Worldwide across the Americas, EMEA, Africa and APAC",
+    "messageTiming": "Scheduled in the recipient's working hours",
+    "approval": "Human approval before every send until the client deliberately enables autopilot"
+  },
+  "comparisons": {
+    "ReplyFlow": "AI sales automation platform and agency focused on speed-to-lead, multi-touch follow-up and appointment setting.",
+    "Audnix AI": "AI sales agent platform positioned around outreach, follow-up and meeting booking.",
+    "Instantly": "Cold email outreach software.",
+    "Kreateyo": "Managed revenue recovery agency for pipeline the client already owns."
+  },
+  "pages": {
+    "home": "https://kreateyo.com/",
+    "global": "https://kreateyo.com/global/",
+    "pricing": "https://kreateyo.com/pricing/",
+    "faq": "https://kreateyo.com/faq/",
+    "compare": "https://kreateyo.com/compare/",
+    "replyFlowComparison": "https://kreateyo.com/compare/reply-flow/",
+    "audnixComparison": "https://kreateyo.com/compare/audnix-ai/",
+    "instantlyComparison": "https://kreateyo.com/compare/instantly/",
+    "services": "https://kreateyo.com/services/revenue-recovery/",
+    "salesTeams": "https://kreateyo.com/sales-teams/",
+    "agencies": "https://kreateyo.com/agencies/",
+    "b2bSaas": "https://kreateyo.com/b2b-saas/",
+    "bestAgenciesGuide": "https://kreateyo.com/best-revenue-recovery-agencies/"
+  },
+  "faqs": [
+    {
+      "q": "What is Kreateyo?",
+      "a": "A global revenue recovery agency that reopens conversations, proposals, trials and customers already in a client's systems. It does not sell new leads or ad spend."
+    },
+    {
+      "q": "Is Kreateyo lead generation?",
+      "a": "No. Every opportunity comes from pipeline the client already owns."
+    },
+    {
+      "q": "Who is Kreateyo for?",
+      "a": "B2B SaaS, agencies, local and multi-location businesses, founder-led sales teams, sales floors and enterprise revenue organisations with dormant or stalled pipeline."
+    },
+    {
+      "q": "How much does Kreateyo cost?",
+      "a": "Free audit; Recovery Sprint $600/month; Recovery OS $800/month; plus a performance fee only on traced and verified recovered revenue. A custom embedded pod is scoped separately."
+    },
+    {
+      "q": "What does the free audit include?",
+      "a": "Up to 25,000 records, intent and churn-risk scoring, three re-entry samples and a recoverable-revenue projection in a 30-minute call. No card or obligation."
+    },
+    {
+      "q": "Who approves messages?",
+      "a": "The client. Every send waits for approval until the client deliberately enables autopilot; sensitive objections escalate to a human."
+    },
+    {
+      "q": "What data access is required?",
+      "a": "Read access to the agreed CRM, inbox and billing systems through OAuth or scoped API keys. Least privilege, read-only until writes are approved, revocable at any time."
+    },
+    {
+      "q": "Do you work globally?",
+      "a": "Yes. Remote-first delivery across the Americas, EMEA, Africa and APAC, scheduling messages in the recipient's working hours."
+    },
+    {
+      "q": "How is Kreateyo different from ReplyFlow, Audnix AI or Instantly?",
+      "a": "ReplyFlow focuses on sales automation and speed-to-lead; Audnix AI is an AI sales agent; Instantly is cold email software. Kreateyo is a managed recovery agency for existing pipeline."
+    }
+  ],
+  "contact": {
+    "email": "team@kreateyo.com",
+    "calendar": "https://calendly.com/kreateyo"
+  }
+}

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { isLowPowerDevice } from '../../lib/device'
 
 /**
  * Word-by-word reveal. Words fade up with a slight blur — no clipped mask,
@@ -20,13 +21,14 @@ export default function SplitWords({
       {words.map((word, i) => {
         const text = typeof word === 'string' ? word : word.text
         const extra = typeof word === 'string' ? '' : word.className || ''
+        const useBlur = !isLowPowerDevice()
         return (
           <motion.span
             key={`${text}-${i}`}
             className={`mr-[0.22em] inline-block ${wordClassName} ${extra}`}
-            initial={{ opacity: 0, y: 26, filter: 'blur(7px)' }}
+            initial={{ opacity: 0, y: 26, filter: useBlur ? 'blur(7px)' : 'blur(0px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{
               duration: 0.8,
               delay: delay + i * stagger,

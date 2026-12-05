@@ -3,6 +3,14 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.kreateyo.com" }],
+      "destination": "https://kreateyo.com/$1",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/leads.js": {
       "maxDuration": 10

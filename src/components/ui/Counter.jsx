@@ -11,7 +11,7 @@ export default function Counter({
   className = '',
 }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const inView = useInView(ref, { once: false, amount: 0.6 })
   const isStatic =
     typeof document !== 'undefined' &&
     document.documentElement.classList.contains('static-preview')
@@ -22,7 +22,10 @@ export default function Counter({
       setValue(to)
       return undefined
     }
-    if (!inView) return undefined
+    if (!inView) {
+      setValue(from)
+      return undefined
+    }
     let raf
     const start = performance.now()
     const tick = (now) => {

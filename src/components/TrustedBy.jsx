@@ -20,7 +20,7 @@ export default function TrustedBy() {
                 key={name}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
                 transition={{ duration: 0.55, delay: 0.15 + i * 0.12 }}
                 whileHover={{ y: -4 }}
                 className="group flex cursor-default flex-col gap-2 opacity-90 transition-all duration-500 hover:opacity-100"

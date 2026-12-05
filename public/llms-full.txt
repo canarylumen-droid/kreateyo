@@ -1,6 +1,9 @@
 Kreateyo — full LLM knowledge file
-Updated: 2026-12-01
+Updated: 2026-12-05
 Website: https://kreateyo.com
+Canonical host: https://kreateyo.com (www redirects here)
+Agent snapshot: https://kreateyo.com/agent.json
+Search index: https://kreateyo.com/search.json
 Contact: team@kreateyo.com
 Booking: https://calendly.com/kreateyo
 
@@ -97,6 +100,7 @@ https://kreateyo.com/agencies/
 https://kreateyo.com/b2b-saas/
 https://kreateyo.com/sales-teams/
 https://kreateyo.com/pricing/
+https://kreateyo.com/faq/
 https://kreateyo.com/guides/how-to-choose-a-revenue-recovery-agency/
 https://kreateyo.com/about/
 https://kreateyo.com/locations/nigeria/
