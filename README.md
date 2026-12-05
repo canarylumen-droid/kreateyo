@@ -307,6 +307,14 @@ Railway setup:
 
 Railway and Vercel read variables from their own service settings, not the local `.env`. The local `.env` is only for `npm run db:check`, `npm run db:apply` and `npm run db:export`. Add `DATABASE_URL` and `ADMIN_EXPORT_TOKEN` in the host dashboard before deploying.
 
+**Never commit `.env`.** Even if it is deleted in a later commit, the database password remains in git history, and `.dockerignore` excludes it from the image anyway. Use the Railway dashboard, or after `railway login` / `railway link`:
+
+```bash
+railway variables --set "DATABASE_URL=<pooled-url>" --set "ADMIN_EXPORT_TOKEN=<token>"
+```
+
+Copy both values from `.env`; do not paste them into chat or commit them.
+
 The lead API and CSV export work the same on Railway as on Vercel.
 
 ## Deployment notes
