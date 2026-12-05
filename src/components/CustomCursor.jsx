@@ -44,7 +44,7 @@ export default function CustomCursor() {
       targetY = event.clientY
       // Direct transform keeps the cursor attached to the pointer even when
       // the compositor throttles requestAnimationFrame in a background tab.
-      cursor.style.transform = `translate3d(${targetX - 9}px, ${targetY - 6}px, 0)`
+      cursor.style.transform = `translate3d(${targetX - 10}px, ${targetY - 7}px, 0)`
       updateHover(event.target instanceof Element ? event.target : null)
     }
 
@@ -85,8 +85,8 @@ export default function CustomCursor() {
       <div ref={cursorRef} id="audnix-cursor" aria-hidden="true">
         <svg
           className="cursor-glyph"
-          width="26"
-          height="26"
+          width="29"
+          height="29"
           viewBox="0 0 32 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

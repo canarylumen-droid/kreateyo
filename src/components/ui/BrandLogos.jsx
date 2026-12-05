@@ -26,7 +26,7 @@ function KynoxLockup({ className = 'h-9' }) {
 function AudnixLockup({ className = 'h-9' }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label="Audnix AI">
-      <span className="relative flex h-full aspect-square items-center justify-center rounded-lg bg-paper p-[0.16em] ring-1 ring-black/10 dark:bg-[#0b0b0d] dark:ring-white/10">
+      <span className="flex h-full aspect-square items-center justify-center">
         <svg viewBox="0 0 40 40" fill="none" className="h-full w-auto" xmlns="http://www.w3.org/2000/svg">
           <path d="M20 7L30 28H10L20 7Z" stroke="#22d3ee" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="20" cy="19" r="2.5" fill="#22d3ee" />

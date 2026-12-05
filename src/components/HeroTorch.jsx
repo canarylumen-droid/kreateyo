@@ -17,7 +17,7 @@ export default function HeroTorch({ hostRef }) {
     if (!host) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    const lite = isLowPowerDevice()
+    let lite = isLowPowerDevice()
     if (lite) host.dataset.torchLite = 'true'
 
     let rect = host.getBoundingClientRect()
@@ -28,6 +28,8 @@ export default function HeroTorch({ hostRef }) {
     const smooth = { ...target }
     let raf = 0
     let scrollRaf = 0
+    let slowFrames = 0
+    let lastFrame = 0
 
     const apply = () => {
       if (coreRef.current) {
@@ -47,8 +49,19 @@ export default function HeroTorch({ hostRef }) {
       }
     }
 
-    const render = () => {
+    const render = (now) => {
       raf = 0
+      if (!lite && lastFrame) {
+        if (now - lastFrame > 30) slowFrames += 1
+        else slowFrames = Math.max(0, slowFrames - 1)
+        if (slowFrames >= 6) {
+          lite = true
+          host.dataset.torchLite = 'true'
+          if (haloRef.current) haloRef.current.style.opacity = '0'
+          if (gridRef.current) gridRef.current.style.opacity = '0'
+        }
+      }
+      lastFrame = now
       smooth.x += (target.x - smooth.x) * 0.24
       smooth.y += (target.y - smooth.y) * 0.24
       apply()
@@ -77,6 +90,8 @@ export default function HeroTorch({ hostRef }) {
         cancelAnimationFrame(raf)
         raf = 0
       }
+      lastFrame = 0
+      slowFrames = 0
     }
 
     const onPointerMove = (event) => {

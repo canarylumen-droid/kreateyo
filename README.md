@@ -254,6 +254,7 @@ scripts/
   set-search-console-token.mjs
   export-leads.mjs
   check-db.mjs
+  apply-schema.mjs
   og-card.html
   icon.html
 ```
@@ -275,7 +276,7 @@ When the API is unavailable (GitHub Pages, offline API), the client falls back i
 
 Neon setup:
 
-1. Create a Neon project and run `db/schema.sql` in the SQL editor.
+1. Create a Neon project and run `db/schema.sql` in the SQL editor — or run `npm run db:apply` after filling `.env`.
 2. Import the repo into Vercel (or run `vercel link`).
 3. Add `DATABASE_URL` (pooled Neon connection string) and `ADMIN_EXPORT_TOKEN` in Vercel → Settings → Environment Variables.
 4. Deploy. `vercel.json` builds `dist` and deploys `api/leads.js`.
@@ -303,6 +304,8 @@ Railway setup:
 2. Add `DATABASE_URL` (pooled Neon string) and `ADMIN_EXPORT_TOKEN` as variables.
 3. Railway builds the Dockerfile, runs `node server.js`, and checks `/health`.
 4. Attach `kreateyo.com` and `www.kreateyo.com`; keep `kreateyo.com` as the canonical host.
+
+Railway and Vercel read variables from their own service settings, not the local `.env`. The local `.env` is only for `npm run db:check`, `npm run db:apply` and `npm run db:export`. Add `DATABASE_URL` and `ADMIN_EXPORT_TOKEN` in the host dashboard before deploying.
 
 The lead API and CSV export work the same on Railway as on Vercel.
 
